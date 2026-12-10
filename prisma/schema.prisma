@@ -1,0 +1,286 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Role {
+  DIRECTOR
+  FINANCE
+  AUDITOR_SALES
+  SALES
+  ONLINE_CRM
+  TAILOR
+  OPERATIONS
+}
+
+enum OrderStatus {
+  STAGE_1_ENTRY
+  STAGE_2_SENT_TO_TAILOR
+  STAGE_3_RETURNED_FROM_TAILOR
+  STAGE_4_QC
+  STAGE_5_DELIVERED
+  REWORK
+  CANCELLED
+}
+
+enum PieceLocation {
+  STORE
+  IN_TRANSIT
+  TAILOR
+  DELIVERED
+}
+
+enum PantsHemType {
+  NORMAL
+  ITALIANA
+}
+
+enum PantsWaistAction {
+  APERTAR
+  SOLTAR
+}
+
+enum QcStatus {
+  PENDING
+  APPROVED
+  REPROVED
+}
+
+enum DailyAuditStatus {
+  PENDING
+  OK
+  ISSUE
+}
+
+model StoreUnit {
+  id        String   @id @default(cuid())
+  name      String
+  code      String   @unique
+  address   String
+  phone     String
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  users         User[]
+  serviceOrders ServiceOrder[]
+}
+
+model Department {
+  id          String   @id @default(cuid())
+  name        String
+  code        String   @unique
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  users User[]
+}
+
+model User {
+  id                String    @id @default(cuid())
+  name              String
+  email             String?   @unique
+  phone             String?
+  role              Role
+  departmentId      String
+  unitId            String
+  pinHash           String
+  passwordHash      String?
+  failedPinAttempts Int       @default(0)
+  lockedUntil       DateTime?
+  isActive          Boolean   @default(true)
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  department Department @relation(fields: [departmentId], references: [id])
+  unit       StoreUnit  @relation(fields: [unitId], references: [id])
+
+  ordersAsSeller           ServiceOrder[]      @relation("OrderSeller")
+  ordersConfirmedEntry     ServiceOrder[]      @relation("OrderSellerConfirmed")
+  ordersSentToTailor       ServiceOrder[]      @relation("OrderSentBy")
+  ordersQcChecked          ServiceOrder[]      @relation("OrderQcCheckedBy")
+  ordersClientNotified     ServiceOrder[]      @relation("OrderClientNotifiedBy")
+  ordersDelivered          ServiceOrder[]      @relation("OrderDeliveredBy")
+  ordersDailyAudited       ServiceOrder[]      @relation("OrderDailyAuditBy")
+  ordersPaymentReleased    ServiceOrder[]      @relation("OrderPaymentReleasedBy")
+  manifestsSent            BatchManifest[]     @relation("ManifestSentBy")
+  uploadedPhotos           ServiceOrderPhoto[] @relation("PhotoUploadedBy")
+  auditLogs                AuditLog[]          @relation("AuditActor")
+
+  @@index([role])
+  @@index([unitId])
+  @@index([departmentId])
+}
+
+model BatchManifest {
+  id         String   @id @default(cuid())
+  code       String   @unique
+  tailorName String
+  sentAt     DateTime @default(now())
+  sentById   String
+  notes      String?
+  createdAt  DateTime @default(now())
+
+  sentBy User           @relation("ManifestSentBy", fields: [sentById], references: [id])
+  orders ServiceOrder[]
+
+  @@index([sentAt])
+}
+
+model ServiceOrder {
+  id                   String        @id @default(cuid())
+  code                 String        @unique
+  unitId               String
+  customerName         String
+  customerPhone        String
+  sellerId             String
+  sellerPhone          String?
+  purchasedAt          DateTime
+  expectedReturnAt     DateTime
+  totalPieces          Int
+  hasPriorImperfection Boolean       @default(false)
+  generalNotes         String?
+  status               OrderStatus   @default(STAGE_1_ENTRY)
+  currentLocation      PieceLocation @default(STORE)
+
+  // Medidas Tradicionais em cm: Camisa e Paleto
+  shirtItemRefs      String?
+  shirtSleeveCm      Float?
+  shirtCuffCm        Float?
+  shirtCollarCm      Float?
+  shirtWaistCm       Float?
+  shirtLengthCm      Float?
+  shirtShoulderNotes String?
+
+  // Medidas Tradicionais em cm: Calca
+  pantsItemRefs     String?
+  pantsLengthCm     Float?
+  pantsHemType      PantsHemType?
+  pantsLegOpeningCm Float?
+  pantsWaistCm      Float?
+  pantsWaistAction  PantsWaistAction?
+
+  // Etapa 1: Ajuste Marcado em Loja
+  markedAt               DateTime @default(now())
+  sellerConfirmedById    String
+  customerConfirmedEntry Boolean  @default(true)
+
+  // Etapa 2: Envio ao Atelie
+  sentToTailorAt  DateTime?
+  tailorName      String?
+  sentById        String?
+  batchManifestId String?
+
+  // Etapa 3: Retorno do Atelie
+  returnedFromTailorAt DateTime?
+  via3SignedReturned   Boolean   @default(false)
+  tailorReturnNotes    String?
+  tailorServiceCost    Float?
+  tailorConfirmedBy    String?
+
+  // Etapa 4: Controle de Qualidade (CQ) na Loja e Notificacao
+  qcReceivedAt       DateTime?
+  qcStatus           QcStatus  @default(PENDING)
+  qcCheckedById      String?
+  qcNotes            String?
+  reworkCount        Int       @default(0)
+  clientNotifiedAt   DateTime?
+  clientNotifiedById String?
+
+  // Etapa 5: Entrega Final ao Cliente
+  deliveredAt    DateTime?
+  deliveredById  String?
+  receivedByName String?
+
+  // Auditoria Diaria 08h00
+  dailyAuditDate   DateTime?
+  dailyAuditStatus DailyAuditStatus @default(PENDING)
+  dailyAuditById   String?
+  dailyAuditNotes  String?
+
+  // Financeiro (Trava Tripla)
+  paymentReleased     Boolean   @default(false)
+  paymentReleasedAt   DateTime?
+  paymentReleasedById String?
+  paymentNotes        String?
+
+  // Cancelamento Auditado
+  cancellationReason String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  unit              StoreUnit      @relation(fields: [unitId], references: [id])
+  seller            User           @relation("OrderSeller", fields: [sellerId], references: [id])
+  sellerConfirmedBy User           @relation("OrderSellerConfirmed", fields: [sellerConfirmedById], references: [id])
+  sentBy            User?          @relation("OrderSentBy", fields: [sentById], references: [id])
+  batchManifest     BatchManifest? @relation(fields: [batchManifestId], references: [id])
+  qcCheckedBy       User?          @relation("OrderQcCheckedBy", fields: [qcCheckedById], references: [id])
+  clientNotifiedBy  User?          @relation("OrderClientNotifiedBy", fields: [clientNotifiedById], references: [id])
+  deliveredBy       User?          @relation("OrderDeliveredBy", fields: [deliveredById], references: [id])
+  dailyAuditBy      User?          @relation("OrderDailyAuditBy", fields: [dailyAuditById], references: [id])
+  paymentReleasedBy User?          @relation("OrderPaymentReleasedBy", fields: [paymentReleasedById], references: [id])
+
+  items  ServiceOrderItem[]
+  photos ServiceOrderPhoto[]
+
+  @@index([status])
+  @@index([sellerId])
+  @@index([unitId])
+  @@index([expectedReturnAt])
+  @@index([dailyAuditStatus])
+  @@index([paymentReleased])
+}
+
+model ServiceOrderItem {
+  id                  String  @id @default(cuid())
+  serviceOrderId      String
+  itemNumber          Int
+  quantity            Int     @default(1)
+  garmentDescription  String
+  adjustmentRequested String
+  priorImperfection   String?
+
+  serviceOrder ServiceOrder @relation(fields: [serviceOrderId], references: [id], onDelete: Cascade)
+
+  @@unique([serviceOrderId, itemNumber])
+}
+
+model ServiceOrderPhoto {
+  id             String   @id @default(cuid())
+  serviceOrderId String
+  itemNumber     Int?
+  url            String
+  caption        String?
+  uploadedById   String
+  createdAt      DateTime @default(now())
+
+  serviceOrder ServiceOrder @relation(fields: [serviceOrderId], references: [id], onDelete: Cascade)
+  uploadedBy   User         @relation("PhotoUploadedBy", fields: [uploadedById], references: [id])
+
+  @@index([serviceOrderId])
+}
+
+model AuditLog {
+  id            String   @id @default(cuid())
+  entityType    String
+  entityId      String
+  action        String
+  actorId       String?
+  previousState Json?
+  newState      Json?
+  metadata      Json?
+  createdAt     DateTime @default(now())
+
+  actor User? @relation("AuditActor", fields: [actorId], references: [id])
+
+  @@index([entityType, entityId])
+  @@index([actorId])
+  @@index([createdAt])
+}
