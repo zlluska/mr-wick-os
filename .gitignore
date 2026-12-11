@@ -40,6 +40,10 @@ yarn-error.log*
 /.agents/
 /.gemini/
 skills-lock.json
+/images.png
+/logo mrwick.jpg
+/modelwebsite.jpg
+/modelwebsite2.jpg
 
 # vercel
 .vercel

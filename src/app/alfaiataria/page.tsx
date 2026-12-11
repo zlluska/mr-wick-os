@@ -5,14 +5,15 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   AlertTriangle,
+  ArrowUpRight,
   CheckCircle2,
   ClipboardCheck,
   FileSpreadsheet,
   Lock,
   Plus,
   Printer,
-  Search,
   Scissors,
+  Search,
   Unlock,
 } from "lucide-react";
 import AppShell from "@/components/AppShell";
@@ -104,36 +105,37 @@ function TailoringListContent() {
   }
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       {/* Cabecalho */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#A68A5B]">
-            Modulo 7: Alfaiataria e Ajustes
+          <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#C6F135]">
+            Modulo 07: Alfaiataria e Ajustes
           </p>
-          <h1 className="font-serif text-2xl sm:text-3xl font-semibold text-[#1C1917] mt-0.5">
-            Ordens de Servico (OS)
+          <h1 className="text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#F4F6F4] mt-1">
+            Ordens de Servico
           </h1>
         </div>
         <div className="flex flex-wrap items-center gap-2.5">
           <Link
             href="/alfaiataria/romaneio"
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg border border-[#D6CFC2] bg-[#F3ECE1] hover:bg-[#e9dfd0] text-xs font-semibold text-[#1C1917]"
+            className="btn-glass inline-flex items-center gap-2 px-4 min-h-[44px] text-xs font-semibold"
           >
-            <FileSpreadsheet className="w-4 h-4 text-[#A68A5B]" />
-            Gerar Romaneio
+            <FileSpreadsheet className="w-4 h-4 text-[#C6F135]" />
+            <span>Gerar Romaneio</span>
           </Link>
           <Link
             href="/alfaiataria/nova"
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#1C1917] hover:bg-[#292524] text-[#FAF7F2] text-xs font-semibold shadow-xs"
+            className="btn-volt inline-flex items-center gap-2 px-5 min-h-[44px] text-xs uppercase tracking-[0.08em]"
           >
-            <Plus className="w-4 h-4 text-[#A68A5B]" />
-            + Nova OS
+            <Plus className="w-4 h-4" />
+            <span>Nova OS</span>
+            <ArrowUpRight className="w-4 h-4" />
           </Link>
         </div>
       </div>
 
-      {/* Abas Rapidas */}
+      {/* Abas Rapidas em Pilula */}
       <div className="flex flex-wrap gap-2">
         {(
           [
@@ -149,10 +151,10 @@ function TailoringListContent() {
               key={tab.id}
               type="button"
               onClick={() => selectTab(tab.id)}
-              className={`px-4 py-2 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+              className={`px-4 min-h-[40px] rounded-full text-xs font-semibold border transition-all cursor-pointer ${
                 active
-                  ? "bg-[#1C1917] text-[#FAF7F2] border-[#1C1917]"
-                  : "bg-white text-[#57534E] border-[#D6CFC2] hover:border-[#A68A5B]"
+                  ? "bg-[#C6F135] text-[#0A0D0C] border-[#C6F135]"
+                  : "bg-white/[0.04] text-[#9CA8A1] border-white/[0.09] hover:border-[#C6F135]/40 hover:text-[#F4F6F4]"
               }`}
             >
               {tab.label}
@@ -162,21 +164,21 @@ function TailoringListContent() {
       </div>
 
       {/* Filtros e Busca */}
-      <div className="bg-white border border-[#D6CFC2] rounded-xl p-4 flex flex-col md:flex-row gap-3">
+      <div className="editorial-card p-4 flex flex-col md:flex-row gap-3">
         <form onSubmit={handleSearchSubmit} className="flex-1 flex gap-2">
           <div className="relative flex-1">
-            <Search className="w-4 h-4 text-[#78716C] absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[#6E7B74] absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
               placeholder="Buscar por OS (ex.: OS-0001), nome do cliente ou telefone..."
-              className="w-full h-10 pl-9 pr-3 rounded-lg border border-[#D6CFC2] bg-[#FAF7F2] text-sm focus:outline-none focus:border-[#A68A5B]"
+              className="editorial-input w-full h-11 pl-10 pr-3 text-sm"
             />
           </div>
           <button
             type="submit"
-            className="px-4 h-10 rounded-lg bg-[#1C1917] text-[#FAF7F2] text-xs font-semibold cursor-pointer"
+            className="btn-volt px-5 h-11 text-xs uppercase tracking-wider cursor-pointer"
           >
             Buscar
           </button>
@@ -186,7 +188,7 @@ function TailoringListContent() {
           value={statusFilter}
           onChange={(e) => updateQuery(activeTab, e.target.value)}
           aria-label="Filtrar por etapa"
-          className="h-10 px-3 rounded-lg border border-[#D6CFC2] bg-[#FAF7F2] text-sm text-[#1C1917] focus:outline-none focus:border-[#A68A5B]"
+          className="editorial-input h-11 px-3.5 text-sm"
         >
           <option value="">Todas as etapas</option>
           {(Object.keys(ORDER_STATUS_LABELS) as OrderStatus[]).map((st) => (
@@ -198,7 +200,7 @@ function TailoringListContent() {
       </div>
 
       {error ? (
-        <div className="p-4 rounded-xl bg-[#FEE2E2] border border-[#991B1B]/30 text-sm text-[#991B1B]">
+        <div className="p-4 rounded-2xl bg-rose-500/15 border border-rose-400/35 text-sm text-[#FCA5A5]">
           {error}
         </div>
       ) : null}
@@ -209,77 +211,80 @@ function TailoringListContent() {
           {[1, 2, 3].map((n) => (
             <div
               key={n}
-              className="h-24 rounded-xl bg-[#F3ECE1] border border-[#D6CFC2] animate-pulse"
+              className="h-24 rounded-2xl bg-white/[0.04] border border-white/[0.08] animate-pulse"
             />
           ))}
         </div>
       ) : orders.length === 0 ? (
-        <div className="bg-white border border-[#D6CFC2] rounded-2xl p-10 text-center">
-          <Scissors className="w-8 h-8 text-[#A68A5B] mx-auto mb-2" />
-          <p className="font-serif text-lg font-semibold text-[#1C1917]">
+        <div className="editorial-card p-12 text-center">
+          <Scissors className="w-9 h-9 text-[#C6F135] mx-auto mb-3" />
+          <p className="text-xl font-bold tracking-[-0.02em] text-[#F4F6F4]">
             Nenhuma Ordem de Servico encontrada
           </p>
-          <p className="text-xs text-[#78716C] mt-1">
+          <p className="text-xs text-[#9CA8A1] mt-1.5">
             Ajuste os filtros ou registre uma nova OS no balcao.
           </p>
           <Link
             href="/alfaiataria/nova"
-            className="inline-flex items-center gap-1.5 mt-4 px-4 py-2.5 rounded-lg bg-[#1C1917] text-[#FAF7F2] text-xs font-semibold"
+            className="btn-volt inline-flex items-center gap-2 mt-5 px-5 py-3 text-xs uppercase tracking-wider"
           >
-            <Plus className="w-4 h-4 text-[#A68A5B]" />
-            Criar Nova OS
+            <Plus className="w-4 h-4" />
+            <span>Criar Nova OS</span>
           </Link>
         </div>
       ) : (
         <>
           {/* Tabela Desktop */}
-          <div className="hidden lg:block bg-white border border-[#D6CFC2] rounded-2xl overflow-hidden shadow-xs">
+          <div className="hidden lg:block editorial-card overflow-hidden">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-[#F3ECE1] border-b border-[#D6CFC2] text-[11px] font-semibold uppercase tracking-wider text-[#57534E]">
-                  <th className="py-3 px-4">OS</th>
-                  <th className="py-3 px-4">Cliente</th>
-                  <th className="py-3 px-4">Pecas</th>
-                  <th className="py-3 px-4">Vendedor</th>
-                  <th className="py-3 px-4">Retorno Previsto</th>
-                  <th className="py-3 px-4">Etapa</th>
-                  <th className="py-3 px-4">Auditoria / Fin.</th>
-                  <th className="py-3 px-4 text-right">Acoes</th>
+                <tr className="bg-white/[0.03] border-b border-white/[0.08] text-[10px] font-mono uppercase tracking-[0.14em] text-[#9CA8A1]">
+                  <th className="py-3.5 px-4">OS</th>
+                  <th className="py-3.5 px-4">Cliente</th>
+                  <th className="py-3.5 px-4">Pecas</th>
+                  <th className="py-3.5 px-4">Vendedor</th>
+                  <th className="py-3.5 px-4">Retorno Previsto</th>
+                  <th className="py-3.5 px-4">Etapa</th>
+                  <th className="py-3.5 px-4">Auditoria / Fin.</th>
+                  <th className="py-3.5 px-4 text-right">Acoes</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#F3ECE1] text-sm">
+              <tbody className="divide-y divide-white/[0.06] text-sm">
                 {orders.map((os) => {
                   const overdue = isOrderOverdue(os);
                   return (
-                    <tr key={os.id} className="hover:bg-[#FAF7F2]/80">
-                      <td className="py-3 px-4 font-mono font-bold text-[#1C1917]">
+                    <tr
+                      key={os.id}
+                      className="hover:bg-white/[0.03] transition-colors"
+                    >
+                      <td className="py-3.5 px-4 font-mono font-bold text-[#C6F135]">
                         <Link
                           href={`/alfaiataria/${os.code}`}
-                          className="hover:text-[#A68A5B]"
+                          className="hover:underline"
                         >
                           {os.code}
                         </Link>
                       </td>
-                      <td className="py-3 px-4">
-                        <p className="font-semibold text-[#1C1917]">
+                      <td className="py-3.5 px-4">
+                        <p className="font-semibold text-[#F4F6F4]">
                           {os.customerName}
                         </p>
-                        <p className="text-xs text-[#78716C]">
+                        <p className="text-xs text-[#6E7B74]">
                           {os.customerPhone}
                         </p>
                       </td>
-                      <td className="py-3 px-4 font-mono text-xs">
+                      <td className="py-3.5 px-4 font-mono tabular-nums text-xs text-[#F4F6F4]">
                         {os.totalPieces} pc(s)
                       </td>
-                      <td className="py-3 px-4 text-xs text-[#44403C]">
+                      <td className="py-3.5 px-4 text-xs text-[#9CA8A1]">
                         {os.seller?.name ?? "Nao informado"}
                       </td>
-                      <td className="py-3 px-4 text-xs">
+                      <td className="py-3.5 px-4 text-xs font-mono tabular-nums">
                         <span
                           className={
                             overdue
-                              ? "text-[#991B1B] font-semibold inline-flex items-center gap-1"
-                              : "text-[#44403C]"
+                              ? "text-[#FCA5A5] font-semibold inline-flex items-center gap-1"
+                              : "text-[#9CA8A1]"
                           }
                         >
                           {overdue ? (
@@ -288,52 +293,53 @@ function TailoringListContent() {
                           {formatDateBR(os.expectedReturnAt)}
                         </span>
                       </td>
-                      <td className="py-3 px-4">
+                      <td className="py-3.5 px-4">
                         <span
                           className={`inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold border ${statusBadgeStyle(
-                            os.status
+                            os.status,
                           )}`}
                         >
                           {ORDER_STATUS_LABELS[os.status]}
                         </span>
                       </td>
-                      <td className="py-3 px-4">
+                      <td className="py-3.5 px-4">
                         <div className="flex flex-col gap-1 text-[11px]">
-                          <span className="inline-flex items-center gap-1 text-[#44403C]">
-                            <ClipboardCheck className="w-3.5 h-3.5 text-[#A68A5B]" />
+                          <span className="inline-flex items-center gap-1 text-[#9CA8A1]">
+                            <ClipboardCheck className="w-3.5 h-3.5 text-[#C6F135]" />
                             08h00: {DAILY_AUDIT_LABELS[os.dailyAuditStatus]}
                           </span>
-                          <span className="inline-flex items-center gap-1 text-[#44403C]">
+                          <span className="inline-flex items-center gap-1 text-[#9CA8A1]">
                             {os.paymentReleased ? (
                               <>
-                                <Unlock className="w-3.5 h-3.5 text-[#1F6E4A]" />
-                                <span className="text-[#1F6E4A] font-medium">
+                                <Unlock className="w-3.5 h-3.5 text-[#34D399]" />
+                                <span className="text-[#34D399] font-medium">
                                   Pago ({formatCurrencyBRL(os.tailorServiceCost)})
                                 </span>
                               </>
                             ) : (
                               <>
-                                <Lock className="w-3.5 h-3.5 text-[#B45309]" />
+                                <Lock className="w-3.5 h-3.5 text-[#FBBF24]" />
                                 <span>Travado</span>
                               </>
                             )}
                           </span>
                         </div>
                       </td>
-                      <td className="py-3 px-4 text-right">
+                      <td className="py-3.5 px-4 text-right">
                         <div className="inline-flex items-center gap-2">
                           <Link
                             href={`/alfaiataria/${os.code}/imprimir`}
-                            className="p-2 rounded-lg border border-[#D6CFC2] bg-[#FAF7F2] hover:bg-[#F3ECE1] text-[#1C1917]"
+                            className="btn-glass p-2.5"
                             title="Imprimir 3 Vias"
                           >
                             <Printer className="w-4 h-4" />
                           </Link>
                           <Link
                             href={`/alfaiataria/${os.code}`}
-                            className="px-3 py-1.5 rounded-lg bg-[#1C1917] text-[#FAF7F2] text-xs font-semibold hover:bg-[#292524]"
+                            className="btn-volt px-4 py-2 text-xs inline-flex items-center gap-1"
                           >
-                            Abrir
+                            <span>Abrir</span>
+                            <ArrowUpRight className="w-3.5 h-3.5" />
                           </Link>
                         </div>
                       </td>
@@ -345,58 +351,67 @@ function TailoringListContent() {
           </div>
 
           {/* Cards Tablet / Mobile */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 lg:hidden">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 lg:hidden">
             {orders.map((os) => {
               const overdue = isOrderOverdue(os);
               return (
-                <div
-                  key={os.id}
-                  className="bg-white border border-[#D6CFC2] rounded-xl p-4 space-y-3 shadow-xs"
-                >
+                <div key={os.id} className="editorial-card p-5 space-y-4">
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <span className="font-mono text-sm font-bold text-[#1C1917]">
+                      <span className="font-mono text-sm font-bold text-[#C6F135]">
                         {os.code}
                       </span>
-                      <h3 className="font-semibold text-base text-[#1C1917]">
+                      <h3 className="font-bold text-base text-[#F4F6F4] mt-0.5">
                         {os.customerName}
                       </h3>
-                      <p className="text-xs text-[#78716C]">{os.customerPhone}</p>
+                      <p className="text-xs text-[#6E7B74]">
+                        {os.customerPhone}
+                      </p>
                     </div>
                     <span
                       className={`inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold border ${statusBadgeStyle(
-                        os.status
+                        os.status,
                       )}`}
                     >
                       {ORDER_STATUS_LABELS[os.status]}
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2 text-xs text-[#57534E] bg-[#FAF7F2] p-2.5 rounded-lg border border-[#F3ECE1]">
+                  <div className="grid grid-cols-2 gap-2.5 text-xs text-[#9CA8A1] bg-white/[0.03] p-3 rounded-xl border border-white/[0.07]">
                     <div>
-                      <span className="block text-[10px] uppercase">Pecas</span>
-                      <strong className="text-[#1C1917]">{os.totalPieces} pc(s)</strong>
+                      <span className="block text-[10px] font-mono uppercase text-[#6E7B74]">
+                        Pecas
+                      </span>
+                      <strong className="text-[#F4F6F4] font-mono">
+                        {os.totalPieces} pc(s)
+                      </strong>
                     </div>
                     <div>
-                      <span className="block text-[10px] uppercase">Retorno</span>
+                      <span className="block text-[10px] font-mono uppercase text-[#6E7B74]">
+                        Retorno
+                      </span>
                       <strong
-                        className={overdue ? "text-[#991B1B]" : "text-[#1C1917]"}
+                        className={`font-mono ${overdue ? "text-[#FCA5A5]" : "text-[#F4F6F4]"}`}
                       >
                         {formatDateBR(os.expectedReturnAt)}
                       </strong>
                     </div>
                     <div>
-                      <span className="block text-[10px] uppercase">Auditoria 08h00</span>
-                      <strong className="inline-flex items-center gap-1">
+                      <span className="block text-[10px] font-mono uppercase text-[#6E7B74]">
+                        Auditoria 08h00
+                      </span>
+                      <strong className="inline-flex items-center gap-1 text-[#F4F6F4]">
                         {os.dailyAuditStatus === "OK" ? (
-                          <CheckCircle2 className="w-3 h-3 text-[#1F6E4A]" />
+                          <CheckCircle2 className="w-3 h-3 text-[#34D399]" />
                         ) : null}
                         {DAILY_AUDIT_LABELS[os.dailyAuditStatus]}
                       </strong>
                     </div>
                     <div>
-                      <span className="block text-[10px] uppercase">Financeiro</span>
-                      <strong>
+                      <span className="block text-[10px] font-mono uppercase text-[#6E7B74]">
+                        Financeiro
+                      </span>
+                      <strong className="text-[#F4F6F4]">
                         {os.paymentReleased ? "Liberado" : "Travado"}
                       </strong>
                     </div>
@@ -405,16 +420,17 @@ function TailoringListContent() {
                   <div className="flex items-center justify-end gap-2">
                     <Link
                       href={`/alfaiataria/${os.code}/imprimir`}
-                      className="inline-flex items-center gap-1 px-3 py-2 rounded-lg border border-[#D6CFC2] bg-[#FAF7F2] text-xs font-semibold text-[#1C1917]"
+                      className="btn-glass inline-flex items-center gap-1.5 px-4 min-h-[42px] text-xs font-semibold"
                     >
                       <Printer className="w-3.5 h-3.5" />
-                      Imprimir
+                      <span>Imprimir</span>
                     </Link>
                     <Link
                       href={`/alfaiataria/${os.code}`}
-                      className="inline-flex items-center gap-1 px-4 py-2 rounded-lg bg-[#1C1917] text-[#FAF7F2] text-xs font-semibold"
+                      className="btn-volt inline-flex items-center gap-1.5 px-4 min-h-[42px] text-xs"
                     >
-                      Gerenciar OS
+                      <span>Gerenciar OS</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
                     </Link>
                   </div>
                 </div>
@@ -432,7 +448,7 @@ export default function TailoringListPage() {
     <AppShell>
       <Suspense
         fallback={
-          <div className="p-8 text-center text-sm text-[#57534E]">
+          <div className="p-8 text-center text-sm text-[#9CA8A1]">
             Carregando fila de alfaiataria...
           </div>
         }

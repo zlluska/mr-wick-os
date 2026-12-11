@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   AlertCircle,
+  ArrowUpRight,
   CheckCircle2,
   Delete,
   KeyRound,
@@ -12,6 +13,7 @@ import {
   ShieldCheck,
   UserCheck,
 } from "lucide-react";
+import { BrandLockup } from "@/components/BrandMark";
 import { QuickListUser, ROLE_LABELS } from "@/components/types";
 
 type LoginTab = "PIN" | "EMAIL";
@@ -20,8 +22,8 @@ const DEMO_HINTS = [
   { role: "Diretoria", pin: "1111", email: "diretoria@mrwick.demo" },
   { role: "Financeiro", pin: "2222", email: "financeiro@mrwick.demo" },
   { role: "Auditoria Comercial", pin: "3333", email: "" },
-  { role: "Consultora B", pin: "4444", email: "" },
-  { role: "Consultora C", pin: "5555", email: "" },
+  { role: "Consultor(a) Vendas", pin: "4444", email: "" },
+  { role: "Comercial Online", pin: "5555", email: "" },
   { role: "Mestre Alfaiate", pin: "6666", email: "" },
 ];
 
@@ -161,39 +163,71 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FAF7F2] flex flex-col justify-center py-8 px-4 sm:px-6">
-      <div className="max-w-4xl w-full mx-auto">
-        {/* Cabecalho da Marca */}
-        <div className="text-center mb-6">
-          <div className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-[#1C1917] text-[#FAF7F2] border border-[#A68A5B]/50 mb-3">
-            <span className="font-serif font-bold text-[#A68A5B]">W</span>
-            <span className="text-xs uppercase tracking-[0.2em]">MR. WICK OS</span>
+    <div className="min-h-screen flex flex-col justify-between py-6 sm:py-10 px-4 sm:px-6 relative overflow-hidden">
+      {/* Glow atmosferico editorial */}
+      <div
+        className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[780px] h-[420px] rounded-full bg-[#083A18]/45 blur-[120px]"
+        aria-hidden="true"
+      />
+
+      <div className="max-w-5xl w-full mx-auto relative z-10 space-y-8">
+        {/* Topbar minimalista estilo editorial */}
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/[0.08]">
+          <BrandLockup subtitle="Flagship Alfaiataria e Gestao" />
+          <div className="flex items-center gap-2">
+            <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.09] text-[11px] font-mono uppercase tracking-[0.14em] text-[#9CA8A1]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#C6F135]" />
+              Garanhuns / PE
+            </span>
           </div>
-          <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-[#1C1917]">
-            Acesso Operacional da Loja
-          </h1>
-          <p className="text-sm italic text-[#A68A5B] mt-1">
-            O classico resiste ao tempo. Rua Dr. Jose Mariano, 651, Garanhuns/PE
-          </p>
         </div>
 
-        {/* Cartao Principal */}
-        <div className="bg-white border border-[#D6CFC2] rounded-2xl shadow-sm overflow-hidden">
-          {/* Abas */}
-          <div className="grid grid-cols-2 border-b border-[#D6CFC2] bg-[#F3ECE1]">
+        {/* Hero Editorial estilo modelo 1 */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div className="space-y-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#083A18]/70 border border-[#C6F135]/30 text-[11px] font-mono uppercase tracking-[0.18em] text-[#C6F135]">
+              <span>Sistema Operacional de Loja</span>
+            </div>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.04em] leading-[0.98] text-[#F4F6F4]">
+              Precisao.{" "}
+              <span className="text-[#C6F135]">Disciplina.</span>{" "}
+              Resultado.
+            </h1>
+            <p className="text-sm sm:text-base text-[#9CA8A1] max-w-2xl leading-relaxed">
+              O classico resiste ao tempo. Selecione seu operador ou utilize acesso executivo para gerenciar ordens de ajuste, auditoria 08h00 e liberacao financeira.
+            </p>
+          </div>
+
+          <div className="hidden lg:flex items-center gap-3 px-4 py-3 rounded-2xl bg-[#121715]/90 border border-white/[0.09] shrink-0">
+            <div className="w-8 h-8 dot-accent-grid rounded-md opacity-80" />
+            <div className="text-right">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#F4F6F4]">
+                Cadeia de Custodia
+              </p>
+              <p className="text-[11px] text-[#9CA8A1]">
+                5 Etapas + 3 Vias A4 + QR
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Container Principal */}
+        <div className="editorial-card overflow-hidden">
+          {/* Abas em Pilula */}
+          <div className="p-3 sm:p-4 border-b border-white/[0.08] bg-[#0F1412] flex flex-col sm:flex-row gap-2">
             <button
               type="button"
               onClick={() => {
                 setActiveTab("PIN");
                 setErrorMsg(null);
               }}
-              className={`py-4 px-4 text-sm font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer ${
+              className={`flex-1 min-h-[46px] px-4 rounded-full text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer ${
                 activeTab === "PIN"
-                  ? "bg-white text-[#1C1917] border-b-2 border-[#A68A5B]"
-                  : "text-[#57534E] hover:text-[#1C1917]"
+                  ? "bg-[#C6F135] text-[#0A0D0C] shadow-sm"
+                  : "bg-white/[0.04] text-[#9CA8A1] hover:text-[#F4F6F4] hover:bg-white/[0.08]"
               }`}
             >
-              <KeyRound className="w-4 h-4 text-[#A68A5B]" />
+              <KeyRound className="w-4 h-4" />
               <span>Tablet / Loja (PIN Rapido)</span>
             </button>
             <button
@@ -202,34 +236,34 @@ export default function LoginPage() {
                 setActiveTab("EMAIL");
                 setErrorMsg(null);
               }}
-              className={`py-4 px-4 text-sm font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer ${
+              className={`flex-1 min-h-[46px] px-4 rounded-full text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer ${
                 activeTab === "EMAIL"
-                  ? "bg-white text-[#1C1917] border-b-2 border-[#A68A5B]"
-                  : "text-[#57534E] hover:text-[#1C1917]"
+                  ? "bg-[#C6F135] text-[#0A0D0C] shadow-sm"
+                  : "bg-white/[0.04] text-[#9CA8A1] hover:text-[#F4F6F4] hover:bg-white/[0.08]"
               }`}
             >
-              <Mail className="w-4 h-4 text-[#A68A5B]" />
+              <Mail className="w-4 h-4" />
               <span>Acesso Remoto (Diretoria / Financeiro)</span>
             </button>
           </div>
 
           <div className="p-5 sm:p-8">
             {errorMsg ? (
-              <div className="mb-5 flex items-start gap-2.5 p-3.5 rounded-lg bg-[#FEE2E2] border border-[#991B1B]/30 text-[#991B1B] text-sm">
+              <div className="mb-6 flex items-start gap-2.5 p-4 rounded-xl bg-rose-500/15 border border-rose-400/35 text-[#FCA5A5] text-sm">
                 <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
                 <span>{errorMsg}</span>
               </div>
             ) : null}
 
             {activeTab === "PIN" ? (
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
                 {/* Grade de Colaboradores */}
-                <div className="lg:col-span-7 space-y-3">
+                <div className="lg:col-span-7 space-y-4">
                   <div className="flex items-center justify-between">
-                    <h2 className="text-sm font-semibold uppercase tracking-wider text-[#57534E]">
-                      1. Selecione seu Operador
+                    <h2 className="text-xs font-mono uppercase tracking-[0.18em] text-[#9CA8A1]">
+                      01. Selecione seu Operador
                     </h2>
-                    <span className="text-xs text-[#78716C]">
+                    <span className="text-xs font-mono px-2.5 py-0.5 rounded-full bg-white/[0.05] border border-white/[0.08] text-[#C6F135] tabular-nums">
                       {users.length} ativos
                     </span>
                   </div>
@@ -239,16 +273,16 @@ export default function LoginPage() {
                       {[1, 2, 3, 4].map((idx) => (
                         <div
                           key={idx}
-                          className="h-20 rounded-xl bg-[#F3ECE1] animate-pulse border border-[#D6CFC2]"
+                          className="h-20 rounded-2xl bg-white/[0.04] animate-pulse border border-white/[0.08]"
                         />
                       ))}
                     </div>
                   ) : users.length === 0 ? (
-                    <div className="p-6 rounded-xl border border-[#D6CFC2] bg-[#FAF7F2] text-sm text-[#57534E]">
+                    <div className="p-6 rounded-2xl border border-white/[0.08] bg-white/[0.03] text-sm text-[#9CA8A1]">
                       Nenhum colaborador ativo encontrado. Execute o seed do banco para ambiente demo.
                     </div>
                   ) : (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       {users.map((u) => {
                         const selected = u.id === selectedUserId;
                         return (
@@ -259,33 +293,31 @@ export default function LoginPage() {
                               setSelectedUserId(u.id);
                               setErrorMsg(null);
                             }}
-                            className={`text-left p-3.5 rounded-xl border transition-all cursor-pointer min-h-[72px] flex items-start justify-between gap-2 ${
+                            className={`text-left p-4 rounded-2xl border transition-all duration-150 cursor-pointer min-h-[78px] flex items-start justify-between gap-3 active:scale-[0.99] ${
                               selected
-                                ? "bg-[#1C1917] text-[#FAF7F2] border-[#A68A5B] ring-2 ring-[#A68A5B]/40"
-                                : "bg-[#FAF7F2] text-[#1C1917] border-[#D6CFC2] hover:border-[#A68A5B]"
+                                ? "bg-[#083A18]/80 text-[#F4F6F4] border-[#C6F135] ring-2 ring-[#C6F135]/25 shadow-lg"
+                                : "bg-[#161C19] text-[#F4F6F4] border-white/[0.08] hover:border-white/25 hover:bg-[#1B231F]"
                             }`}
                           >
                             <div className="min-w-0">
-                              <p className="font-semibold text-sm truncate">{u.name}</p>
+                              <p className="font-bold text-sm tracking-[-0.01em] truncate">
+                                {u.name}
+                              </p>
                               <p
-                                className={`text-xs mt-0.5 truncate ${
-                                  selected ? "text-[#A68A5B]" : "text-[#57534E]"
+                                className={`text-xs mt-0.5 font-medium truncate ${
+                                  selected ? "text-[#C6F135]" : "text-[#9CA8A1]"
                                 }`}
                               >
                                 {ROLE_LABELS[u.role] ?? u.role}
                               </p>
-                              <p
-                                className={`text-[11px] truncate ${
-                                  selected ? "text-[#D6CFC2]" : "text-[#78716C]"
-                                }`}
-                              >
+                              <p className="text-[11px] text-[#6E7B74] truncate mt-0.5">
                                 {u.departmentName}
                               </p>
                             </div>
                             {selected ? (
-                              <CheckCircle2 className="w-5 h-5 text-[#A68A5B] shrink-0" />
+                              <CheckCircle2 className="w-5 h-5 text-[#C6F135] shrink-0" />
                             ) : (
-                              <UserCheck className="w-4 h-4 text-[#A8A29E] shrink-0" />
+                              <UserCheck className="w-4 h-4 text-[#6E7B74] shrink-0" />
                             )}
                           </button>
                         );
@@ -297,29 +329,32 @@ export default function LoginPage() {
                 {/* Teclado Numerico Touch */}
                 <form
                   onSubmit={submitPinLogin}
-                  className="lg:col-span-5 bg-[#FAF7F2] border border-[#D6CFC2] rounded-xl p-5 space-y-4"
+                  className="lg:col-span-5 editorial-card-elevated p-5 sm:p-6 space-y-5"
                 >
                   <div>
-                    <h2 className="text-sm font-semibold uppercase tracking-wider text-[#57534E]">
-                      2. Digite seu PIN (4 a 6 digitos)
+                    <h2 className="text-xs font-mono uppercase tracking-[0.18em] text-[#9CA8A1]">
+                      02. Digite seu PIN (4 a 6 digitos)
                     </h2>
                     {selectedUser ? (
-                      <p className="text-xs text-[#1C1917] mt-1 font-medium">
-                        Operador: <span className="text-[#A68A5B]">{selectedUser.name}</span>
+                      <p className="text-sm text-[#F4F6F4] mt-1.5 font-semibold">
+                        Operador:{" "}
+                        <span className="text-[#C6F135]">
+                          {selectedUser.name}
+                        </span>
                       </p>
                     ) : null}
                   </div>
 
-                  {/* Display de pontos + fallback teclado */}
-                  <div className="bg-white border border-[#D6CFC2] rounded-lg px-4 py-3 flex items-center justify-between">
-                    <div className="flex items-center gap-2">
+                  {/* Display de pontos + input teclado */}
+                  <div className="bg-[#0A0D0C] border border-white/[0.12] rounded-xl px-4 py-3.5 flex items-center justify-between">
+                    <div className="flex items-center gap-2.5">
                       {[0, 1, 2, 3, 4, 5].map((idx) => (
                         <span
                           key={idx}
-                          className={`w-3.5 h-3.5 rounded-full border transition-colors ${
+                          className={`w-3.5 h-3.5 rounded-full border transition-all duration-150 ${
                             idx < pin.length
-                              ? "bg-[#1C1917] border-[#1C1917]"
-                              : "bg-transparent border-[#D6CFC2]"
+                              ? "bg-[#C6F135] border-[#C6F135] scale-110 shadow-[0_0_10px_rgba(198,241,53,0.45)]"
+                              : "bg-transparent border-white/20"
                           }`}
                         />
                       ))}
@@ -331,46 +366,50 @@ export default function LoginPage() {
                       maxLength={6}
                       value={pin}
                       onChange={(e) => {
-                        const clean = e.target.value.replace(/\D/g, "").slice(0, 6);
+                        const clean = e.target.value
+                          .replace(/\D/g, "")
+                          .slice(0, 6);
                         setPin(clean);
                         setErrorMsg(null);
                       }}
                       placeholder="PIN"
                       aria-label="PIN numerico"
-                      className="w-24 text-right font-mono text-sm bg-transparent outline-none text-[#1C1917]"
+                      className="w-24 text-right font-mono text-sm bg-transparent outline-none text-[#F4F6F4] placeholder:text-[#6E7B74]"
                     />
                   </div>
 
-                  {/* Teclado Touch */}
+                  {/* Teclado Touch Fitts's Law >= 56px */}
                   <div className="grid grid-cols-3 gap-2.5">
-                    {["1", "2", "3", "4", "5", "6", "7", "8", "9"].map((digit) => (
-                      <button
-                        key={digit}
-                        type="button"
-                        onClick={() => handleDigit(digit)}
-                        className="h-14 rounded-xl bg-white border border-[#D6CFC2] hover:bg-[#F3ECE1] active:scale-[0.98] text-xl font-semibold text-[#1C1917] transition cursor-pointer shadow-xs"
-                      >
-                        {digit}
-                      </button>
-                    ))}
+                    {["1", "2", "3", "4", "5", "6", "7", "8", "9"].map(
+                      (digit) => (
+                        <button
+                          key={digit}
+                          type="button"
+                          onClick={() => handleDigit(digit)}
+                          className="h-14 rounded-xl bg-[#111614] border border-white/[0.1] hover:border-[#C6F135]/50 hover:bg-[#1A221E] active:scale-[0.96] text-xl font-bold tabular-nums text-[#F4F6F4] transition-all cursor-pointer"
+                        >
+                          {digit}
+                        </button>
+                      ),
+                    )}
                     <button
                       type="button"
                       onClick={handleClearPin}
-                      className="h-14 rounded-xl bg-[#F3ECE1] border border-[#D6CFC2] hover:bg-[#e7dfd2] text-xs font-semibold text-[#57534E] transition cursor-pointer"
+                      className="h-14 rounded-xl bg-white/[0.04] border border-white/[0.08] hover:bg-white/[0.09] text-xs font-semibold uppercase tracking-wider text-[#9CA8A1] transition-all cursor-pointer"
                     >
                       Limpar
                     </button>
                     <button
                       type="button"
                       onClick={() => handleDigit("0")}
-                      className="h-14 rounded-xl bg-white border border-[#D6CFC2] hover:bg-[#F3ECE1] active:scale-[0.98] text-xl font-semibold text-[#1C1917] transition cursor-pointer shadow-xs"
+                      className="h-14 rounded-xl bg-[#111614] border border-white/[0.1] hover:border-[#C6F135]/50 hover:bg-[#1A221E] active:scale-[0.96] text-xl font-bold tabular-nums text-[#F4F6F4] transition-all cursor-pointer"
                     >
                       0
                     </button>
                     <button
                       type="button"
                       onClick={handleBackspace}
-                      className="h-14 rounded-xl bg-[#F3ECE1] border border-[#D6CFC2] hover:bg-[#e7dfd2] flex items-center justify-center text-[#57534E] transition cursor-pointer"
+                      className="h-14 rounded-xl bg-white/[0.04] border border-white/[0.08] hover:bg-white/[0.09] flex items-center justify-center text-[#9CA8A1] transition-all cursor-pointer"
                       aria-label="Apagar ultimo digito"
                     >
                       <Delete className="w-5 h-5" />
@@ -380,28 +419,36 @@ export default function LoginPage() {
                   <button
                     type="submit"
                     disabled={submitting || !selectedUserId || pin.length < 4}
-                    className="w-full h-12 rounded-xl bg-[#1C1917] hover:bg-[#292524] text-[#FAF7F2] font-semibold text-sm flex items-center justify-center gap-2 transition cursor-pointer disabled:opacity-50"
+                    className="btn-volt w-full h-13 text-xs uppercase tracking-[0.12em] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
                   >
-                    <Lock className="w-4 h-4 text-[#A68A5B]" />
-                    <span>{submitting ? "Validando PIN..." : "Entrar no Sistema"}</span>
+                    <Lock className="w-4 h-4" />
+                    <span>
+                      {submitting ? "Validando PIN..." : "Entrar no Sistema"}
+                    </span>
+                    <ArrowUpRight className="w-4 h-4" />
                   </button>
                 </form>
               </div>
             ) : (
-              <form onSubmit={submitEmailLogin} className="max-w-md mx-auto space-y-4 py-2">
-                <div className="text-center mb-4">
-                  <ShieldCheck className="w-8 h-8 text-[#A68A5B] mx-auto mb-2" />
-                  <h2 className="font-serif text-xl font-semibold text-[#1C1917]">
+              <form
+                onSubmit={submitEmailLogin}
+                className="max-w-md mx-auto space-y-5 py-4"
+              >
+                <div className="text-center space-y-2 mb-4">
+                  <div className="w-12 h-12 rounded-2xl bg-[#083A18] border border-[#C6F135]/30 flex items-center justify-center mx-auto">
+                    <ShieldCheck className="w-6 h-6 text-[#C6F135]" />
+                  </div>
+                  <h2 className="text-2xl font-bold tracking-[-0.03em] text-[#F4F6F4]">
                     Acesso Executivo e Financeiro
                   </h2>
-                  <p className="text-xs text-[#57534E] mt-1">
+                  <p className="text-xs text-[#9CA8A1]">
                     Utilize seu e-mail corporativo e senha para acesso remoto.
                   </p>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#57534E] mb-1.5">
-                    E-mail
+                  <label className="block text-[11px] font-mono uppercase tracking-[0.14em] text-[#9CA8A1] mb-1.5">
+                    E-mail Corporativo
                   </label>
                   <input
                     type="email"
@@ -409,12 +456,12 @@ export default function LoginPage() {
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="diretoria@mrwick.demo"
                     required
-                    className="w-full h-11 px-3.5 rounded-lg border border-[#D6CFC2] bg-[#FAF7F2] text-sm focus:outline-none focus:border-[#A68A5B]"
+                    className="editorial-input w-full h-12 px-4 text-sm"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#57534E] mb-1.5">
+                  <label className="block text-[11px] font-mono uppercase tracking-[0.14em] text-[#9CA8A1] mb-1.5">
                     Senha
                   </label>
                   <input
@@ -423,16 +470,21 @@ export default function LoginPage() {
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Digite sua senha"
                     required
-                    className="w-full h-11 px-3.5 rounded-lg border border-[#D6CFC2] bg-[#FAF7F2] text-sm focus:outline-none focus:border-[#A68A5B]"
+                    className="editorial-input w-full h-12 px-4 text-sm"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full h-12 rounded-xl bg-[#1C1917] hover:bg-[#292524] text-[#FAF7F2] font-semibold text-sm transition cursor-pointer disabled:opacity-50"
+                  className="btn-volt w-full h-13 text-xs uppercase tracking-[0.12em] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                 >
-                  {submitting ? "Autenticando..." : "Acessar Painel Executivo"}
+                  <span>
+                    {submitting
+                      ? "Autenticando..."
+                      : "Acessar Painel Executivo"}
+                  </span>
+                  <ArrowUpRight className="w-4 h-4" />
                 </button>
               </form>
             )}
@@ -441,11 +493,11 @@ export default function LoginPage() {
 
         {/* Dica Discreta apenas em ambiente demo */}
         {isDemoEnv ? (
-          <div className="mt-5 text-center">
+          <div className="text-center">
             <button
               type="button"
               onClick={() => setShowDemoHints((prev) => !prev)}
-              className="text-xs text-[#78716C] hover:text-[#1C1917] underline underline-offset-4 cursor-pointer"
+              className="text-xs text-[#9CA8A1] hover:text-[#C6F135] underline underline-offset-4 cursor-pointer transition-colors"
             >
               {showDemoHints
                 ? "Ocultar credenciais do ambiente demo"
@@ -453,24 +505,24 @@ export default function LoginPage() {
             </button>
 
             {showDemoHints ? (
-              <div className="mt-3 max-w-2xl mx-auto bg-[#F3ECE1] border border-[#D6CFC2] rounded-xl p-4 text-left text-xs text-[#44403C]">
-                <p className="font-semibold text-[#1C1917] mb-2">
+              <div className="mt-4 max-w-2xl mx-auto editorial-card p-5 text-left text-xs text-[#9CA8A1]">
+                <p className="font-semibold text-[#F4F6F4] mb-3">
                   Credenciais de demonstracao (dados sanitizados):
                 </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {DEMO_HINTS.map((item) => (
                     <div
                       key={item.pin}
-                      className="flex items-center justify-between bg-white/70 px-2.5 py-1.5 rounded border border-[#D6CFC2]"
+                      className="flex items-center justify-between bg-white/[0.04] px-3 py-2 rounded-xl border border-white/[0.08]"
                     >
                       <span>{item.role}</span>
-                      <span className="font-mono font-semibold text-[#1C1917]">
+                      <span className="font-mono font-bold text-[#C6F135]">
                         PIN {item.pin}
                       </span>
                     </div>
                   ))}
                 </div>
-                <p className="mt-2 text-[11px] text-[#57534E]">
+                <p className="mt-3 text-[11px] text-[#6E7B74]">
                   Acesso remoto demo: diretoria@mrwick.demo ou financeiro@mrwick.demo (consulte a senha seed no README).
                 </p>
               </div>

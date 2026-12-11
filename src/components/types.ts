@@ -284,18 +284,18 @@ export function isOrderOverdue(order: Pick<ServiceOrder, "expectedReturnAt" | "s
 export function statusBadgeStyle(status: OrderStatus): string {
   switch (status) {
     case "STAGE_1_ENTRY":
-      return "bg-[#F3ECE1] text-[#1C1917] border-[#D6CFC2]";
+      return "bg-white/[0.07] text-[#E6ECE8] border-white/15";
     case "STAGE_2_SENT_TO_TAILOR":
-      return "bg-[#FEF3C7] text-[#92400E] border-[#F59E0B]/40";
+      return "bg-amber-500/15 text-[#FBBF24] border-amber-400/30";
     case "STAGE_3_RETURNED_FROM_TAILOR":
-      return "bg-[#E0E7FF] text-[#1E40AF] border-[#6366F1]/30";
+      return "bg-sky-500/15 text-[#7DD3FC] border-sky-400/30";
     case "STAGE_4_QC":
-      return "bg-[#D1FAE5] text-[#1F6E4A] border-[#1F6E4A]/30";
+      return "bg-[#C6F135]/15 text-[#C6F135] border-[#C6F135]/35";
     case "STAGE_5_DELIVERED":
-      return "bg-[#1F6E4A] text-[#FAF7F2] border-[#1F6E4A]";
+      return "bg-emerald-500/20 text-[#34D399] border-emerald-400/35";
     case "REWORK":
-      return "bg-[#FEE2E2] text-[#991B1B] border-[#991B1B]/40";
+      return "bg-rose-500/15 text-[#FCA5A5] border-rose-400/35";
     case "CANCELLED":
-      return "bg-[#E7E5E4] text-[#57534E] border-[#A8A29E]";
+      return "bg-zinc-500/15 text-zinc-400 border-zinc-500/30";
   }
 }

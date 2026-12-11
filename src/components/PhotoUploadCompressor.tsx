@@ -18,7 +18,12 @@ export async function compressImageWithCanvas(
   file: File,
   maxDimension = 1400,
   quality = 0.78,
-): Promise<{ compressedFile: File; previewUrl: string; originalSizeKb: number; compressedSizeKb: number }> {
+): Promise<{
+  compressedFile: File;
+  previewUrl: string;
+  originalSizeKb: number;
+  compressedSizeKb: number;
+}> {
   const originalSizeKb = Math.max(1, Math.round(file.size / 1024));
 
   const dataUrl = await new Promise<string>((resolve, reject) => {
@@ -31,7 +36,8 @@ export async function compressImageWithCanvas(
   const img = await new Promise<HTMLImageElement>((resolve, reject) => {
     const image = new window.Image();
     image.onload = () => resolve(image);
-    image.onerror = () => reject(new Error("Nao foi possivel decodificar a imagem."));
+    image.onerror = () =>
+      reject(new Error("Nao foi possivel decodificar a imagem."));
     image.src = dataUrl;
   });
 
@@ -74,7 +80,10 @@ export async function compressImageWithCanvas(
     type: "image/jpeg",
   });
   const previewUrl = URL.createObjectURL(compressedFile);
-  const compressedSizeKb = Math.max(1, Math.round(compressedFile.size / 1024));
+  const compressedSizeKb = Math.max(
+    1,
+    Math.round(compressedFile.size / 1024),
+  );
 
   return { compressedFile, previewUrl, originalSizeKb, compressedSizeKb };
 }
@@ -83,7 +92,11 @@ interface PhotoUploadCompressorProps {
   mode: "queue" | "direct";
   queuedPhotos?: QueuedCompressedPhoto[];
   onQueueChange?: (photos: QueuedCompressedPhoto[]) => void;
-  onDirectUpload?: (file: File, itemNumber: string, caption: string) => Promise<void>;
+  onDirectUpload?: (
+    file: File,
+    itemNumber: string,
+    caption: string,
+  ) => Promise<void>;
   maxItemNumber?: number;
 }
 
@@ -108,7 +121,8 @@ export default function PhotoUploadCompressor({
     try {
       if (mode === "direct" && onDirectUpload) {
         for (const f of Array.from(files)) {
-          const { compressedFile, previewUrl } = await compressImageWithCanvas(f);
+          const { compressedFile, previewUrl } =
+            await compressImageWithCanvas(f);
           URL.revokeObjectURL(previewUrl);
           await onDirectUpload(compressedFile, itemNumber, caption);
         }
@@ -149,15 +163,15 @@ export default function PhotoUploadCompressor({
 
   return (
     <div className="space-y-3">
-      <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
+      <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
         <div className="sm:col-span-3">
-          <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#57534E] mb-1">
+          <label className="block text-[10px] font-mono uppercase tracking-[0.14em] text-[#9CA8A1] mb-1.5">
             Vincular ao Item
           </label>
           <select
             value={itemNumber}
             onChange={(e) => setItemNumber(e.target.value)}
-            className="w-full h-10 px-2.5 rounded-lg border border-[#D6CFC2] bg-[#FAF7F2] text-xs"
+            className="editorial-input w-full h-11 px-3 text-xs"
           >
             <option value="">Geral da OS</option>
             {Array.from({ length: maxItemNumber }, (_, i) => i + 1).map((n) => (
@@ -169,7 +183,7 @@ export default function PhotoUploadCompressor({
         </div>
 
         <div className="sm:col-span-5">
-          <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#57534E] mb-1">
+          <label className="block text-[10px] font-mono uppercase tracking-[0.14em] text-[#9CA8A1] mb-1.5">
             Legenda da Imperfeicao / Observacao
           </label>
           <input
@@ -177,21 +191,21 @@ export default function PhotoUploadCompressor({
             value={caption}
             onChange={(e) => setCaption(e.target.value)}
             placeholder="Ex.: Fio puxado na manga direita"
-            className="w-full h-10 px-3 rounded-lg border border-[#D6CFC2] bg-[#FAF7F2] text-xs"
+            className="editorial-input w-full h-11 px-3 text-xs"
           />
         </div>
 
         <div className="sm:col-span-4">
-          <label className="w-full h-10 px-4 rounded-lg bg-[#1C1917] hover:bg-[#292524] text-[#FAF7F2] text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors">
+          <label className="btn-volt w-full h-11 px-4 text-xs flex items-center justify-center gap-2 cursor-pointer">
             {compressing ? (
               <>
-                <Loader2 className="w-4 h-4 animate-spin text-[#A68A5B]" />
+                <Loader2 className="w-4 h-4 animate-spin" />
                 <span>Comprimindo...</span>
               </>
             ) : (
               <>
-                <Camera className="w-4 h-4 text-[#A68A5B]" />
-                <span>Adicionar Foto (Compressao Auto)</span>
+                <Camera className="w-4 h-4" />
+                <span>Adicionar Foto (Auto)</span>
               </>
             )}
             <input
@@ -208,7 +222,7 @@ export default function PhotoUploadCompressor({
       </div>
 
       {error ? (
-        <p className="text-xs text-[#991B1B] font-medium">{error}</p>
+        <p className="text-xs text-[#FCA5A5] font-medium">{error}</p>
       ) : null}
 
       {mode === "queue" && queuedPhotos.length > 0 ? (
@@ -216,9 +230,9 @@ export default function PhotoUploadCompressor({
           {queuedPhotos.map((photo) => (
             <div
               key={photo.id}
-              className="border border-[#D6CFC2] rounded-xl bg-[#FAF7F2] overflow-hidden flex flex-col"
+              className="border border-white/[0.1] rounded-2xl bg-[#161C19] overflow-hidden flex flex-col"
             >
-              <div className="relative h-36 w-full bg-[#E7E5E4]">
+              <div className="relative h-36 w-full bg-[#0A0D0C]">
                 <Image
                   src={photo.previewUrl}
                   alt={photo.caption || "Foto de imperfeicao previa"}
@@ -227,17 +241,17 @@ export default function PhotoUploadCompressor({
                   className="object-cover"
                 />
               </div>
-              <div className="p-2.5 flex items-start justify-between gap-2 text-xs">
+              <div className="p-3 flex items-start justify-between gap-2 text-xs">
                 <div className="min-w-0">
-                  <p className="font-semibold text-[#1C1917] truncate">
+                  <p className="font-semibold text-[#F4F6F4] truncate">
                     {photo.itemNumber
                       ? `Item #${photo.itemNumber.padStart(2, "0")}`
                       : "Geral da OS"}
                   </p>
-                  <p className="text-[#57534E] truncate">
+                  <p className="text-[#9CA8A1] truncate">
                     {photo.caption || "Sem legenda"}
                   </p>
-                  <p className="text-[10px] text-[#1F6E4A] font-mono mt-0.5 flex items-center gap-1">
+                  <p className="text-[10px] text-[#C6F135] font-mono mt-1 flex items-center gap-1">
                     <Upload className="w-3 h-3" />
                     {photo.originalSizeKb}KB para {photo.compressedSizeKb}KB
                   </p>
@@ -245,7 +259,7 @@ export default function PhotoUploadCompressor({
                 <button
                   type="button"
                   onClick={() => removeQueued(photo.id)}
-                  className="p-1.5 rounded-md text-[#991B1B] hover:bg-[#FEE2E2] cursor-pointer"
+                  className="p-1.5 rounded-lg text-[#FCA5A5] hover:bg-rose-500/20 cursor-pointer"
                   title="Remover foto"
                 >
                   <Trash2 className="w-4 h-4" />

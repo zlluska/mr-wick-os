@@ -8,6 +8,7 @@ import {
   AlertCircle,
   AlertTriangle,
   ArrowLeft,
+  ArrowUpRight,
   Ban,
   Camera,
   CheckCircle2,
@@ -105,9 +106,12 @@ export default function TailoringOrderDetailPage() {
     setLoading(true);
     setErrorMsg(null);
     try {
-      const res = await fetch(`/api/tailoring/orders/${encodeURIComponent(orderParam)}`, {
-        cache: "no-store",
-      });
+      const res = await fetch(
+        `/api/tailoring/orders/${encodeURIComponent(orderParam)}`,
+        {
+          cache: "no-store",
+        },
+      );
       const data = (await res.json()) as {
         order?: ServiceOrder;
         auditLogs?: AuditLogEntry[];
@@ -130,9 +134,12 @@ export default function TailoringOrderDetailPage() {
     let cancelled = false;
     async function initialFetch() {
       try {
-        const res = await fetch(`/api/tailoring/orders/${encodeURIComponent(orderParam)}`, {
-          cache: "no-store",
-        });
+        const res = await fetch(
+          `/api/tailoring/orders/${encodeURIComponent(orderParam)}`,
+          {
+            cache: "no-store",
+          },
+        );
         const data = (await res.json()) as {
           order?: ServiceOrder;
           auditLogs?: AuditLogEntry[];
@@ -180,7 +187,10 @@ export default function TailoringOrderDetailPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ action, ...payload }),
       });
-      const data = (await res.json()) as { order?: ServiceOrder; error?: string };
+      const data = (await res.json()) as {
+        order?: ServiceOrder;
+        error?: string;
+      };
       if (!res.ok) {
         setErrorMsg(data.error ?? "Nao foi possivel executar a transicao.");
         return;
@@ -317,8 +327,9 @@ export default function TailoringOrderDetailPage() {
     await loadOrder();
   }
 
-  const isSelfSeller =
-    Boolean(currentUser && order && currentUser.id === order.sellerId);
+  const isSelfSeller = Boolean(
+    currentUser && order && currentUser.id === order.sellerId,
+  );
   const canAuditRole =
     currentUser?.role === "AUDITOR_SALES" || currentUser?.role === "DIRECTOR";
   const canFinanceRole =
@@ -348,18 +359,18 @@ export default function TailoringOrderDetailPage() {
   return (
     <AppShell onUserLoaded={(u) => setCurrentUser(u)}>
       {loading ? (
-        <div className="p-10 text-center text-sm text-[#57534E]">
+        <div className="p-10 text-center text-sm text-[#9CA8A1]">
           Carregando detalhes da Ordem de Servico...
         </div>
       ) : !order ? (
-        <div className="bg-white border border-[#D6CFC2] rounded-2xl p-8 text-center">
-          <AlertCircle className="w-8 h-8 text-[#991B1B] mx-auto mb-2" />
-          <p className="font-semibold text-[#1C1917]">
+        <div className="editorial-card p-8 text-center">
+          <AlertCircle className="w-8 h-8 text-[#FCA5A5] mx-auto mb-2" />
+          <p className="font-semibold text-[#F4F6F4]">
             {errorMsg ?? "OS nao encontrada."}
           </p>
           <Link
             href="/alfaiataria"
-            className="inline-flex items-center gap-1.5 mt-4 text-xs font-semibold text-[#A68A5B] hover:underline"
+            className="inline-flex items-center gap-1.5 mt-4 text-xs font-semibold text-[#C6F135] hover:underline"
           >
             <ArrowLeft className="w-4 h-4" />
             Voltar para listagem
@@ -368,18 +379,19 @@ export default function TailoringOrderDetailPage() {
       ) : (
         <div className="space-y-6 pb-12">
           {/* Barra superior */}
-          <div className="bg-white border border-[#D6CFC2] rounded-2xl p-5 shadow-xs flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div className="editorial-card p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
             <div>
               <Link
                 href="/alfaiataria"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-[#57534E] hover:text-[#1C1917] mb-1"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#9CA8A1] hover:text-[#C6F135] mb-1.5 transition-colors"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 Voltar para Ordens de Servico
               </Link>
               <div className="flex flex-wrap items-center gap-2.5">
-                <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#1C1917]">
-                  <span className="font-mono">{order.code}</span>: {order.customerName}
+                <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[#F4F6F4]">
+                  <span className="font-mono text-[#C6F135]">{order.code}</span>
+                  : {order.customerName}
                 </h1>
                 <span
                   className={`px-3 py-1 rounded-full text-xs font-semibold border ${statusBadgeStyle(
@@ -389,56 +401,66 @@ export default function TailoringOrderDetailPage() {
                   {ORDER_STATUS_LABELS[order.status]}
                 </span>
                 {isOrderOverdue(order) ? (
-                  <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-[#FEE2E2] text-[#991B1B] border border-[#991B1B]/30 inline-flex items-center gap-1">
+                  <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-500/15 text-[#FCA5A5] border border-rose-400/35 inline-flex items-center gap-1">
                     <AlertTriangle className="w-3.5 h-3.5" />
                     Atrasada
                   </span>
                 ) : null}
               </div>
-              <p className="text-xs text-[#57534E] mt-1">
-                WhatsApp: <strong>{order.customerPhone}</strong> | Vendedor:{" "}
-                <strong>{order.seller?.name ?? "Nao informado"}</strong> | Localizacao:{" "}
-                <strong>{LOCATION_LABELS[order.currentLocation]}</strong> | Compra:{" "}
-                {formatDateBR(order.purchasedAt)} | Retorno previsto:{" "}
-                <strong>{formatDateBR(order.expectedReturnAt)}</strong>
+              <p className="text-xs text-[#9CA8A1] mt-1.5">
+                WhatsApp:{" "}
+                <strong className="text-[#F4F6F4]">{order.customerPhone}</strong>{" "}
+                | Vendedor:{" "}
+                <strong className="text-[#F4F6F4]">
+                  {order.seller?.name ?? "Nao informado"}
+                </strong>{" "}
+                | Localizacao:{" "}
+                <strong className="text-[#F4F6F4]">
+                  {LOCATION_LABELS[order.currentLocation]}
+                </strong>{" "}
+                | Compra: {formatDateBR(order.purchasedAt)} | Retorno previsto:{" "}
+                <strong className="text-[#F4F6F4]">
+                  {formatDateBR(order.expectedReturnAt)}
+                </strong>
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2.5">
               <Link
                 href={`/os/${order.code}`}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg border border-[#D6CFC2] bg-[#FAF7F2] hover:bg-[#F3ECE1] text-xs font-semibold text-[#1C1917]"
+                className="btn-glass inline-flex items-center gap-1.5 px-4 min-h-[42px] text-xs font-semibold"
               >
-                <QrCode className="w-4 h-4 text-[#A68A5B]" />
-                Tela QR
+                <QrCode className="w-4 h-4 text-[#C6F135]" />
+                <span>Tela QR</span>
               </Link>
               <Link
                 href={`/alfaiataria/${order.code}/imprimir`}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#1C1917] hover:bg-[#292524] text-[#FAF7F2] text-xs font-semibold shadow-xs"
+                className="btn-volt inline-flex items-center gap-2 px-5 min-h-[42px] text-xs uppercase tracking-wider"
               >
-                <Printer className="w-4 h-4 text-[#A68A5B]" />
-                Imprimir 3 Vias / Etiqueta
+                <Printer className="w-4 h-4" />
+                <span>Imprimir 3 Vias</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
               </Link>
             </div>
           </div>
 
           {errorMsg ? (
-            <div className="flex items-start gap-2.5 p-4 rounded-xl bg-[#FEE2E2] border border-[#991B1B]/30 text-sm text-[#991B1B]">
+            <div className="flex items-start gap-2.5 p-4 rounded-2xl bg-rose-500/15 border border-rose-400/35 text-sm text-[#FCA5A5]">
               <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
               <span>{errorMsg}</span>
             </div>
           ) : null}
 
           {feedbackMsg ? (
-            <div className="flex items-start gap-2.5 p-4 rounded-xl bg-[#D1FAE5] border border-[#1F6E4A]/30 text-sm text-[#1F6E4A]">
+            <div className="flex items-start gap-2.5 p-4 rounded-2xl bg-emerald-500/15 border border-emerald-400/35 text-sm text-[#34D399]">
               <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5" />
               <span>{feedbackMsg}</span>
             </div>
           ) : null}
 
           {/* Stepper Visual das 5 Etapas */}
-          <div className="bg-white border border-[#D6CFC2] rounded-2xl p-4 sm:p-5 shadow-xs">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-[#57534E] mb-3">
+          <div className="editorial-card p-5">
+            <h2 className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#9CA8A1] mb-3.5">
               Cadeia de Custodia da Peca (Via 2)
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-5 gap-2.5">
@@ -477,7 +499,9 @@ export default function TailoringOrderDetailPage() {
                 num={4}
                 title="CQ Loja + WhatsApp"
                 done={order.qcStatus === "APPROVED"}
-                active={order.status === "STAGE_4_QC" || order.status === "REWORK"}
+                active={
+                  order.status === "STAGE_4_QC" || order.status === "REWORK"
+                }
                 detail={
                   order.status === "REWORK"
                     ? `Retrabalho (${order.reworkCount})`
@@ -499,50 +523,49 @@ export default function TailoringOrderDetailPage() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            {/* Coluna Principal: 5 Etapas + Itens + Medidas + Fotos */}
+            {/* Coluna Principal */}
             <div className="lg:col-span-8 space-y-6">
-              {/* ETAPA 1: Itens, Medidas e Fotos */}
-              <section className="bg-white border border-[#D6CFC2] rounded-2xl p-5 shadow-xs space-y-4">
-                <div className="flex items-center justify-between border-b border-[#F3ECE1] pb-2">
+              {/* ETAPA 1 */}
+              <section className="editorial-card p-5 sm:p-6 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-3">
                   <div className="flex items-center gap-2">
-                    <Scissors className="w-4 h-4 text-[#A68A5B]" />
-                    <h2 className="font-serif text-lg font-semibold text-[#1C1917]">
+                    <Scissors className="w-4 h-4 text-[#C6F135]" />
+                    <h2 className="text-lg font-bold tracking-[-0.02em] text-[#F4F6F4]">
                       Etapa 1: Ajuste Marcado em Loja ({order.totalPieces} pecas)
                     </h2>
                   </div>
-                  <span className="text-xs text-[#57534E]">
+                  <span className="text-xs font-mono text-[#9CA8A1]">
                     Entrada: {formatDateTimeBR(order.markedAt)}
                   </span>
                 </div>
 
-                {/* Tabela de Itens */}
-                <div className="overflow-x-auto">
+                <div className="overflow-x-auto rounded-xl border border-white/[0.08]">
                   <table className="w-full text-left border-collapse text-xs">
                     <thead>
-                      <tr className="bg-[#F3ECE1] border border-[#D6CFC2] text-[#57534E] uppercase">
-                        <th className="py-2 px-2.5 border border-[#D6CFC2]">Item</th>
-                        <th className="py-2 px-2.5 border border-[#D6CFC2]">Qtd</th>
-                        <th className="py-2 px-2.5 border border-[#D6CFC2]">Peca / Modelo / Cor</th>
-                        <th className="py-2 px-2.5 border border-[#D6CFC2]">Ajuste Solicitado</th>
-                        <th className="py-2 px-2.5 border border-[#D6CFC2]">Imperfeicao Previa</th>
+                      <tr className="bg-white/[0.04] border-b border-white/[0.08] text-[#9CA8A1] font-mono uppercase text-[10px]">
+                        <th className="py-2.5 px-3">Item</th>
+                        <th className="py-2.5 px-3">Qtd</th>
+                        <th className="py-2.5 px-3">Peca / Modelo / Cor</th>
+                        <th className="py-2.5 px-3">Ajuste Solicitado</th>
+                        <th className="py-2.5 px-3">Imperfeicao Previa</th>
                       </tr>
                     </thead>
-                    <tbody>
+                    <tbody className="divide-y divide-white/[0.06]">
                       {order.items.map((item) => (
                         <tr key={item.id ?? item.itemNumber}>
-                          <td className="py-2 px-2.5 border border-[#D6CFC2] font-mono font-bold">
+                          <td className="py-2.5 px-3 font-mono font-bold text-[#C6F135]">
                             #{String(item.itemNumber).padStart(2, "0")}
                           </td>
-                          <td className="py-2 px-2.5 border border-[#D6CFC2] font-mono">
+                          <td className="py-2.5 px-3 font-mono text-[#F4F6F4]">
                             {item.quantity}
                           </td>
-                          <td className="py-2 px-2.5 border border-[#D6CFC2] font-medium">
+                          <td className="py-2.5 px-3 font-medium text-[#F4F6F4]">
                             {item.garmentDescription}
                           </td>
-                          <td className="py-2 px-2.5 border border-[#D6CFC2]">
+                          <td className="py-2.5 px-3 text-[#E6ECE8]">
                             {item.adjustmentRequested}
                           </td>
-                          <td className="py-2 px-2.5 border border-[#D6CFC2] text-[#57534E]">
+                          <td className="py-2.5 px-3 text-[#9CA8A1]">
                             {item.priorImperfection || "Sem registro"}
                           </td>
                         </tr>
@@ -553,51 +576,119 @@ export default function TailoringOrderDetailPage() {
 
                 {/* Medidas em cm */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
-                  <div className="p-3.5 rounded-xl bg-[#FAF7F2] border border-[#D6CFC2] text-xs space-y-1.5">
-                    <div className="flex items-center gap-1.5 font-bold uppercase text-[#1C1917]">
-                      <Ruler className="w-3.5 h-3.5 text-[#A68A5B]" />
+                  <div className="p-4 rounded-2xl bg-[#161C19] border border-white/[0.08] text-xs space-y-2">
+                    <div className="flex items-center gap-1.5 font-mono font-bold uppercase text-[#C6F135]">
+                      <Ruler className="w-3.5 h-3.5" />
                       <span>Medidas Camisa / Paleto</span>
                     </div>
-                    <p>Itens: <strong>{order.shirtItemRefs || "Nao informado"}</strong></p>
-                    <div className="grid grid-cols-2 gap-1">
-                      <span>Manga: <strong>{order.shirtSleeveCm ?? "-"} cm</strong></span>
-                      <span>Punho: <strong>{order.shirtCuffCm ?? "-"} cm</strong></span>
-                      <span>Colarinho: <strong>{order.shirtCollarCm ?? "-"} cm</strong></span>
-                      <span>Cintura: <strong>{order.shirtWaistCm ?? "-"} cm</strong></span>
-                      <span>Barra/Comp.: <strong>{order.shirtLengthCm ?? "-"} cm</strong></span>
+                    <p className="text-[#9CA8A1]">
+                      Itens:{" "}
+                      <strong className="text-[#F4F6F4]">
+                        {order.shirtItemRefs || "Nao informado"}
+                      </strong>
+                    </p>
+                    <div className="grid grid-cols-2 gap-1.5 text-[#9CA8A1]">
+                      <span>
+                        Manga:{" "}
+                        <strong className="text-[#F4F6F4] font-mono">
+                          {order.shirtSleeveCm ?? "-"} cm
+                        </strong>
+                      </span>
+                      <span>
+                        Punho:{" "}
+                        <strong className="text-[#F4F6F4] font-mono">
+                          {order.shirtCuffCm ?? "-"} cm
+                        </strong>
+                      </span>
+                      <span>
+                        Colarinho:{" "}
+                        <strong className="text-[#F4F6F4] font-mono">
+                          {order.shirtCollarCm ?? "-"} cm
+                        </strong>
+                      </span>
+                      <span>
+                        Cintura:{" "}
+                        <strong className="text-[#F4F6F4] font-mono">
+                          {order.shirtWaistCm ?? "-"} cm
+                        </strong>
+                      </span>
+                      <span>
+                        Barra/Comp.:{" "}
+                        <strong className="text-[#F4F6F4] font-mono">
+                          {order.shirtLengthCm ?? "-"} cm
+                        </strong>
+                      </span>
                     </div>
                     {order.shirtShoulderNotes ? (
-                      <p>Ombro/Obs: <strong>{order.shirtShoulderNotes}</strong></p>
+                      <p className="text-[#9CA8A1]">
+                        Ombro/Obs:{" "}
+                        <strong className="text-[#F4F6F4]">
+                          {order.shirtShoulderNotes}
+                        </strong>
+                      </p>
                     ) : null}
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-[#FAF7F2] border border-[#D6CFC2] text-xs space-y-1.5">
-                    <div className="flex items-center gap-1.5 font-bold uppercase text-[#1C1917]">
-                      <Ruler className="w-3.5 h-3.5 text-[#A68A5B]" />
+                  <div className="p-4 rounded-2xl bg-[#161C19] border border-white/[0.08] text-xs space-y-2">
+                    <div className="flex items-center gap-1.5 font-mono font-bold uppercase text-[#C6F135]">
+                      <Ruler className="w-3.5 h-3.5" />
                       <span>Medidas Calca</span>
                     </div>
-                    <p>Itens: <strong>{order.pantsItemRefs || "Nao informado"}</strong></p>
-                    <div className="grid grid-cols-2 gap-1">
-                      <span>Barra/Comp.: <strong>{order.pantsLengthCm ?? "-"} cm</strong></span>
-                      <span>Tipo Barra: <strong>{order.pantsHemType || "-"}</strong></span>
-                      <span>Boca: <strong>{order.pantsLegOpeningCm ?? "-"} cm</strong></span>
-                      <span>Cintura: <strong>{order.pantsWaistCm ?? "-"} cm</strong></span>
-                      <span>Acao Cintura: <strong>{order.pantsWaistAction || "-"}</strong></span>
+                    <p className="text-[#9CA8A1]">
+                      Itens:{" "}
+                      <strong className="text-[#F4F6F4]">
+                        {order.pantsItemRefs || "Nao informado"}
+                      </strong>
+                    </p>
+                    <div className="grid grid-cols-2 gap-1.5 text-[#9CA8A1]">
+                      <span>
+                        Barra/Comp.:{" "}
+                        <strong className="text-[#F4F6F4] font-mono">
+                          {order.pantsLengthCm ?? "-"} cm
+                        </strong>
+                      </span>
+                      <span>
+                        Tipo Barra:{" "}
+                        <strong className="text-[#F4F6F4]">
+                          {order.pantsHemType || "-"}
+                        </strong>
+                      </span>
+                      <span>
+                        Boca:{" "}
+                        <strong className="text-[#F4F6F4] font-mono">
+                          {order.pantsLegOpeningCm ?? "-"} cm
+                        </strong>
+                      </span>
+                      <span>
+                        Cintura:{" "}
+                        <strong className="text-[#F4F6F4] font-mono">
+                          {order.pantsWaistCm ?? "-"} cm
+                        </strong>
+                      </span>
+                      <span>
+                        Acao Cintura:{" "}
+                        <strong className="text-[#F4F6F4]">
+                          {order.pantsWaistAction || "-"}
+                        </strong>
+                      </span>
                     </div>
                   </div>
                 </div>
 
                 {order.generalNotes ? (
-                  <p className="text-xs bg-[#F3ECE1] p-3 rounded-lg border border-[#D6CFC2]">
-                    <strong>Observacoes Gerais:</strong> {order.generalNotes}
+                  <p className="text-xs bg-white/[0.04] p-3.5 rounded-xl border border-white/[0.08] text-[#E6ECE8]">
+                    <strong className="text-[#C6F135]">
+                      Observacoes Gerais:
+                    </strong>{" "}
+                    {order.generalNotes}
                   </p>
                 ) : null}
 
-                {/* Fotos de Imperfeicao Previa */}
-                <div className="pt-2 border-t border-[#F3ECE1] space-y-3">
+                {/* Fotos */}
+                <div className="pt-3 border-t border-white/[0.08] space-y-3">
                   <div className="flex items-center gap-2">
-                    <Camera className="w-4 h-4 text-[#A68A5B]" />
-                    <h3 className="text-sm font-semibold text-[#1C1917]">
+                    <Camera className="w-4 h-4 text-[#C6F135]" />
+                    <h3 className="text-sm font-bold text-[#F4F6F4]">
                       Fotos de Imperfeicao Previa ({order.photos.length})
                     </h3>
                   </div>
@@ -610,9 +701,9 @@ export default function TailoringOrderDetailPage() {
                           href={photo.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="border border-[#D6CFC2] rounded-xl overflow-hidden bg-[#FAF7F2] block hover:border-[#A68A5B]"
+                          className="border border-white/[0.1] rounded-2xl overflow-hidden bg-[#161C19] block hover:border-[#C6F135]/50 transition-colors"
                         >
-                          <div className="relative h-32 w-full bg-[#E7E5E4]">
+                          <div className="relative h-32 w-full bg-[#0A0D0C]">
                             <Image
                               src={photo.url}
                               alt={photo.caption || "Foto imperfeicao previa"}
@@ -621,13 +712,13 @@ export default function TailoringOrderDetailPage() {
                               className="object-cover"
                             />
                           </div>
-                          <div className="p-2 text-[11px]">
-                            <p className="font-semibold text-[#1C1917]">
+                          <div className="p-2.5 text-[11px]">
+                            <p className="font-semibold text-[#C6F135]">
                               {photo.itemNumber
                                 ? `Item #${String(photo.itemNumber).padStart(2, "0")}`
                                 : "Geral"}
                             </p>
-                            <p className="text-[#57534E] truncate">
+                            <p className="text-[#9CA8A1] truncate">
                               {photo.caption || "Sem legenda"}
                             </p>
                           </div>
@@ -635,7 +726,7 @@ export default function TailoringOrderDetailPage() {
                       ))}
                     </div>
                   ) : (
-                    <p className="text-xs text-[#78716C]">
+                    <p className="text-xs text-[#6E7B74]">
                       Nenhuma foto anexada ate o momento.
                     </p>
                   )}
@@ -653,37 +744,47 @@ export default function TailoringOrderDetailPage() {
                 </div>
               </section>
 
-              {/* ETAPA 2: Envio ao Atelie */}
-              <section className="bg-white border border-[#D6CFC2] rounded-2xl p-5 shadow-xs space-y-3">
-                <div className="flex items-center justify-between border-b border-[#F3ECE1] pb-2">
+              {/* ETAPA 2 */}
+              <section className="editorial-card p-5 sm:p-6 space-y-3">
+                <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
                   <div className="flex items-center gap-2">
-                    <Send className="w-4 h-4 text-[#A68A5B]" />
-                    <h2 className="font-serif text-lg font-semibold text-[#1C1917]">
+                    <Send className="w-4 h-4 text-[#C6F135]" />
+                    <h2 className="text-lg font-bold tracking-[-0.02em] text-[#F4F6F4]">
                       Etapa 2: Envio a Costureira / Atelie
                     </h2>
                   </div>
                   {order.sentToTailorAt ? (
-                    <span className="text-xs text-[#1F6E4A] font-semibold">
+                    <span className="text-xs font-mono text-[#34D399] font-semibold">
                       Enviado em {formatDateTimeBR(order.sentToTailorAt)}
                     </span>
                   ) : null}
                 </div>
 
                 {order.sentToTailorAt ? (
-                  <div className="text-xs text-[#44403C] grid grid-cols-1 sm:grid-cols-3 gap-2 bg-[#FAF7F2] p-3 rounded-xl border border-[#D6CFC2]">
+                  <div className="text-xs text-[#9CA8A1] grid grid-cols-1 sm:grid-cols-3 gap-3 bg-[#161C19] p-3.5 rounded-2xl border border-white/[0.08]">
                     <div>
-                      <span className="text-[#78716C] block">Atelie Destino</span>
-                      <strong>{order.tailorName || "Nao informado"}</strong>
+                      <span className="text-[#6E7B74] block text-[10px] font-mono uppercase">
+                        Atelie Destino
+                      </span>
+                      <strong className="text-[#F4F6F4]">
+                        {order.tailorName || "Nao informado"}
+                      </strong>
                     </div>
                     <div>
-                      <span className="text-[#78716C] block">Romaneio</span>
-                      <strong className="font-mono">
+                      <span className="text-[#6E7B74] block text-[10px] font-mono uppercase">
+                        Romaneio
+                      </span>
+                      <strong className="font-mono text-[#C6F135]">
                         {order.batchManifest?.code || "Envio individual"}
                       </strong>
                     </div>
                     <div>
-                      <span className="text-[#78716C] block">Enviado por</span>
-                      <strong>{order.sentBy?.name || "Nao informado"}</strong>
+                      <span className="text-[#6E7B74] block text-[10px] font-mono uppercase">
+                        Enviado por
+                      </span>
+                      <strong className="text-[#F4F6F4]">
+                        {order.sentBy?.name || "Nao informado"}
+                      </strong>
                     </div>
                   </div>
                 ) : null}
@@ -691,14 +792,14 @@ export default function TailoringOrderDetailPage() {
                 {canSendToTailor ? (
                   <div className="flex flex-col sm:flex-row gap-2.5 items-end pt-1">
                     <div className="flex-1 w-full">
-                      <label className="block text-[11px] font-semibold uppercase text-[#57534E] mb-1">
+                      <label className="block text-[10px] font-mono uppercase text-[#9CA8A1] mb-1.5">
                         Atelie / Costureira Destino
                       </label>
                       <input
                         type="text"
                         value={tailorName}
                         onChange={(e) => setTailorName(e.target.value)}
-                        className="w-full h-10 px-3 rounded-lg border border-[#D6CFC2] bg-[#FAF7F2] text-sm"
+                        className="editorial-input w-full h-11 px-3 text-sm"
                       />
                     </div>
                     <button
@@ -707,49 +808,51 @@ export default function TailoringOrderDetailPage() {
                       onClick={() =>
                         runTransition("SEND_TO_TAILOR", { tailorName })
                       }
-                      className="h-10 px-4 rounded-lg bg-[#1C1917] text-[#FAF7F2] text-xs font-semibold cursor-pointer disabled:opacity-50"
+                      className="btn-volt h-11 px-5 text-xs uppercase tracking-wider cursor-pointer disabled:opacity-50"
                     >
                       {busyAction === "SEND_TO_TAILOR"
                         ? "Enviando..."
                         : order.status === "REWORK"
-                          ? "Reenviar ao Atelie (Retrabalho)"
-                          : "Confirmar Envio ao Atelie"}
+                          ? "Reenviar (Retrabalho)"
+                          : "Confirmar Envio"}
                     </button>
                     <Link
                       href="/alfaiataria/romaneio"
-                      className="h-10 px-3.5 rounded-lg border border-[#D6CFC2] bg-[#F3ECE1] text-xs font-semibold text-[#1C1917] inline-flex items-center"
+                      className="btn-glass h-11 px-4 text-xs font-semibold inline-flex items-center"
                     >
-                      Enviar em Lote (Romaneio)
+                      Enviar em Lote
                     </Link>
                   </div>
                 ) : null}
               </section>
 
-              {/* ETAPA 3: Retorno do Atelie */}
-              <section className="bg-white border border-[#D6CFC2] rounded-2xl p-5 shadow-xs space-y-3">
-                <div className="flex items-center justify-between border-b border-[#F3ECE1] pb-2">
+              {/* ETAPA 3 */}
+              <section className="editorial-card p-5 sm:p-6 space-y-3">
+                <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
                   <div className="flex items-center gap-2">
-                    <Truck className="w-4 h-4 text-[#A68A5B]" />
-                    <h2 className="font-serif text-lg font-semibold text-[#1C1917]">
+                    <Truck className="w-4 h-4 text-[#C6F135]" />
+                    <h2 className="text-lg font-bold tracking-[-0.02em] text-[#F4F6F4]">
                       Etapa 3: Retorno do Atelie
                     </h2>
                   </div>
                   {order.returnedFromTailorAt ? (
-                    <span className="text-xs text-[#1F6E4A] font-semibold">
+                    <span className="text-xs font-mono text-[#34D399] font-semibold">
                       Retornou em {formatDateTimeBR(order.returnedFromTailorAt)}
                     </span>
                   ) : null}
                 </div>
 
                 {order.returnedFromTailorAt ? (
-                  <div className="text-xs grid grid-cols-1 sm:grid-cols-3 gap-2 bg-[#FAF7F2] p-3 rounded-xl border border-[#D6CFC2]">
+                  <div className="text-xs grid grid-cols-1 sm:grid-cols-3 gap-3 bg-[#161C19] p-3.5 rounded-2xl border border-white/[0.08]">
                     <div>
-                      <span className="text-[#78716C] block">Via 3 Assinada?</span>
+                      <span className="text-[#6E7B74] block text-[10px] font-mono uppercase">
+                        Via 3 Assinada?
+                      </span>
                       <strong
                         className={
                           order.via3SignedReturned
-                            ? "text-[#1F6E4A]"
-                            : "text-[#991B1B]"
+                            ? "text-[#34D399]"
+                            : "text-[#FCA5A5]"
                         }
                       >
                         {order.via3SignedReturned
@@ -758,32 +861,42 @@ export default function TailoringOrderDetailPage() {
                       </strong>
                     </div>
                     <div>
-                      <span className="text-[#78716C] block">Valor do Servico</span>
-                      <strong className="font-mono">
+                      <span className="text-[#6E7B74] block text-[10px] font-mono uppercase">
+                        Valor do Servico
+                      </span>
+                      <strong className="font-mono text-[#F4F6F4]">
                         {formatCurrencyBRL(order.tailorServiceCost)}
                       </strong>
                     </div>
                     <div>
-                      <span className="text-[#78716C] block">Conferido por</span>
-                      <strong>{order.tailorConfirmedBy || "Nao informado"}</strong>
+                      <span className="text-[#6E7B74] block text-[10px] font-mono uppercase">
+                        Conferido por
+                      </span>
+                      <strong className="text-[#F4F6F4]">
+                        {order.tailorConfirmedBy || "Nao informado"}
+                      </strong>
                     </div>
                     {order.tailorReturnNotes ? (
-                      <div className="sm:col-span-3 pt-1 border-t border-[#E7E5E4]">
-                        <span className="text-[#78716C]">Observacoes: </span>
-                        <span>{order.tailorReturnNotes}</span>
+                      <div className="sm:col-span-3 pt-2 border-t border-white/[0.07] text-[#9CA8A1]">
+                        <span>Observacoes: </span>
+                        <span className="text-[#F4F6F4]">
+                          {order.tailorReturnNotes}
+                        </span>
                       </div>
                     ) : null}
                   </div>
                 ) : null}
 
                 {canReturnFromTailor ? (
-                  <div className="space-y-3 bg-[#FAF7F2] p-4 rounded-xl border border-[#D6CFC2]">
-                    <label className="flex items-center gap-2.5 text-sm font-semibold text-[#1C1917] cursor-pointer">
+                  <div className="space-y-3 bg-[#161C19] p-4 rounded-2xl border border-white/[0.08]">
+                    <label className="flex items-center gap-2.5 text-sm font-semibold text-[#F4F6F4] cursor-pointer">
                       <input
                         type="checkbox"
                         checked={via3SignedReturned}
-                        onChange={(e) => setVia3SignedReturned(e.target.checked)}
-                        className="w-4 h-4 accent-[#1F6E4A]"
+                        onChange={(e) =>
+                          setVia3SignedReturned(e.target.checked)
+                        }
+                        className="w-4 h-4 accent-[#C6F135]"
                       />
                       <span>
                         Via 3 voltou assinada pela costureira/alfaiate? (Obrigatorio para pagamento)
@@ -792,7 +905,7 @@ export default function TailoringOrderDetailPage() {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-[11px] font-semibold uppercase text-[#57534E] mb-1">
+                        <label className="block text-[10px] font-mono uppercase text-[#9CA8A1] mb-1">
                           Valor do Servico (R$)
                         </label>
                         <input
@@ -801,11 +914,11 @@ export default function TailoringOrderDetailPage() {
                           value={tailorServiceCost}
                           onChange={(e) => setTailorServiceCost(e.target.value)}
                           placeholder="Ex.: 85.00"
-                          className="w-full h-10 px-3 rounded-lg border border-[#D6CFC2] bg-white text-sm font-mono"
+                          className="editorial-input w-full h-10 px-3 text-sm font-mono"
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] font-semibold uppercase text-[#57534E] mb-1">
+                        <label className="block text-[10px] font-mono uppercase text-[#9CA8A1] mb-1">
                           Recebido / Conferido por
                         </label>
                         <input
@@ -813,13 +926,13 @@ export default function TailoringOrderDetailPage() {
                           value={tailorConfirmedBy}
                           onChange={(e) => setTailorConfirmedBy(e.target.value)}
                           placeholder={currentUser?.name || "Operador da loja"}
-                          className="w-full h-10 px-3 rounded-lg border border-[#D6CFC2] bg-white text-sm"
+                          className="editorial-input w-full h-10 px-3 text-sm"
                         />
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-semibold uppercase text-[#57534E] mb-1">
+                      <label className="block text-[10px] font-mono uppercase text-[#9CA8A1] mb-1">
                         Observacoes do Retorno
                       </label>
                       <input
@@ -827,7 +940,7 @@ export default function TailoringOrderDetailPage() {
                         value={tailorReturnNotes}
                         onChange={(e) => setTailorReturnNotes(e.target.value)}
                         placeholder="Ex.: Peca retornou passada e conforme Via 3"
-                        className="w-full h-10 px-3 rounded-lg border border-[#D6CFC2] bg-white text-sm"
+                        className="editorial-input w-full h-10 px-3 text-sm"
                       />
                     </div>
 
@@ -844,7 +957,7 @@ export default function TailoringOrderDetailPage() {
                           tailorConfirmedBy: tailorConfirmedBy.trim() || null,
                         })
                       }
-                      className="px-4 py-2.5 rounded-lg bg-[#1C1917] text-[#FAF7F2] text-xs font-semibold cursor-pointer disabled:opacity-50"
+                      className="btn-volt px-5 h-11 text-xs uppercase tracking-wider cursor-pointer disabled:opacity-50"
                     >
                       {busyAction === "RETURN_FROM_TAILOR"
                         ? "Salvando retorno..."
@@ -854,31 +967,33 @@ export default function TailoringOrderDetailPage() {
                 ) : null}
               </section>
 
-              {/* ETAPA 4: Controle de Qualidade (CQ) + WhatsApp 1-Clique */}
-              <section className="bg-white border border-[#D6CFC2] rounded-2xl p-5 shadow-xs space-y-4">
-                <div className="flex items-center justify-between border-b border-[#F3ECE1] pb-2">
+              {/* ETAPA 4 */}
+              <section className="editorial-card p-5 sm:p-6 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-3">
                   <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#1F6E4A]" />
-                    <h2 className="font-serif text-lg font-semibold text-[#1C1917]">
+                    <CheckCircle2 className="w-4 h-4 text-[#C6F135]" />
+                    <h2 className="text-lg font-bold tracking-[-0.02em] text-[#F4F6F4]">
                       Etapa 4: Controle de Qualidade (CQ) na Loja
                     </h2>
                   </div>
-                  <span className="text-xs font-semibold text-[#57534E]">
-                    Status CQ: {QC_STATUS_LABELS[order.qcStatus]} (Retrabalhos: {order.reworkCount})
+                  <span className="text-xs font-mono text-[#9CA8A1]">
+                    {QC_STATUS_LABELS[order.qcStatus]} (Retrabalhos:{" "}
+                    {order.reworkCount})
                   </span>
                 </div>
 
                 {order.qcNotes ? (
-                  <p className="text-xs bg-[#FAF7F2] p-3 rounded-xl border border-[#D6CFC2]">
-                    <strong>Notas do CQ:</strong> {order.qcNotes}{" "}
+                  <p className="text-xs bg-[#161C19] p-3.5 rounded-xl border border-white/[0.08] text-[#E6ECE8]">
+                    <strong className="text-[#C6F135]">Notas do CQ:</strong>{" "}
+                    {order.qcNotes}{" "}
                     {order.qcCheckedBy ? `(por ${order.qcCheckedBy.name})` : ""}
                   </p>
                 ) : null}
 
                 {canDoQc ? (
-                  <div className="space-y-3 bg-[#FAF7F2] p-4 rounded-xl border border-[#D6CFC2]">
+                  <div className="space-y-3 bg-[#161C19] p-4 rounded-2xl border border-white/[0.08]">
                     <div>
-                      <label className="block text-[11px] font-semibold uppercase text-[#57534E] mb-1">
+                      <label className="block text-[10px] font-mono uppercase text-[#9CA8A1] mb-1.5">
                         Parecer / Motivo (obrigatorio se reprovar para retrabalho)
                       </label>
                       <input
@@ -886,7 +1001,7 @@ export default function TailoringOrderDetailPage() {
                         value={qcNotes}
                         onChange={(e) => setQcNotes(e.target.value)}
                         placeholder="Ex.: Caimento perfeito ou descreva o ajuste pendente..."
-                        className="w-full h-10 px-3 rounded-lg border border-[#D6CFC2] bg-white text-sm"
+                        className="editorial-input w-full h-11 px-3 text-sm"
                       />
                     </div>
                     <div className="flex flex-wrap gap-2.5">
@@ -898,10 +1013,10 @@ export default function TailoringOrderDetailPage() {
                             qcNotes: qcNotes.trim() || null,
                           })
                         }
-                        className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#1F6E4A] hover:bg-[#195a3c] text-white text-xs font-semibold cursor-pointer disabled:opacity-50"
+                        className="inline-flex items-center gap-1.5 px-5 h-11 rounded-full bg-emerald-500 hover:bg-emerald-400 text-[#0A0D0C] text-xs font-bold uppercase tracking-wider cursor-pointer disabled:opacity-50"
                       >
                         <CheckCircle2 className="w-4 h-4" />
-                        Tudo OK Aprovado
+                        <span>Tudo OK Aprovado</span>
                       </button>
                       <button
                         type="button"
@@ -911,10 +1026,10 @@ export default function TailoringOrderDetailPage() {
                             qcNotes: qcNotes.trim(),
                           })
                         }
-                        className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#991B1B] hover:bg-[#7f1d1d] text-white text-xs font-semibold cursor-pointer disabled:opacity-50"
+                        className="inline-flex items-center gap-1.5 px-5 h-11 rounded-full bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 text-[#FCA5A5] text-xs font-bold uppercase tracking-wider cursor-pointer disabled:opacity-50"
                       >
                         <RotateCcw className="w-4 h-4" />
-                        Reprovado Retrabalho
+                        <span>Reprovado Retrabalho</span>
                       </button>
                     </div>
                   </div>
@@ -922,12 +1037,12 @@ export default function TailoringOrderDetailPage() {
 
                 {/* Botao Destaque WhatsApp 1-Clique */}
                 {canWhatsApp ? (
-                  <div className="p-4 rounded-xl bg-[#ECFDF5] border border-[#1F6E4A]/40 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                  <div className="p-4 sm:p-5 rounded-2xl bg-[#083A18]/75 border border-[#C6F135]/40 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                     <div>
-                      <p className="text-sm font-bold text-[#1F6E4A]">
+                      <p className="text-sm font-bold text-[#C6F135]">
                         Peca pronta para retirada! Avisar cliente via WhatsApp
                       </p>
-                      <p className="text-xs text-[#065F46] mt-0.5">
+                      <p className="text-xs text-[#D6E6DC] mt-1">
                         {order.clientNotifiedAt
                           ? `Ultima notificacao registrada em ${formatDateTimeBR(
                               order.clientNotifiedAt,
@@ -943,7 +1058,7 @@ export default function TailoringOrderDetailPage() {
                       type="button"
                       disabled={busyAction !== null}
                       onClick={handleWhatsAppNotify}
-                      className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#1F6E4A] hover:bg-[#18593b] text-white text-sm font-bold shadow-sm cursor-pointer disabled:opacity-50 shrink-0"
+                      className="btn-volt inline-flex items-center justify-center gap-2 px-5 h-12 text-xs uppercase tracking-wider cursor-pointer disabled:opacity-50 shrink-0"
                     >
                       <MessageCircle className="w-4 h-4" />
                       <span>
@@ -957,48 +1072,60 @@ export default function TailoringOrderDetailPage() {
                 ) : null}
               </section>
 
-              {/* ETAPA 5: Entrega Final ao Cliente */}
-              <section className="bg-white border border-[#D6CFC2] rounded-2xl p-5 shadow-xs space-y-3">
-                <div className="flex items-center justify-between border-b border-[#F3ECE1] pb-2">
+              {/* ETAPA 5 */}
+              <section className="editorial-card p-5 sm:p-6 space-y-3">
+                <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
                   <div className="flex items-center gap-2">
-                    <PackageCheck className="w-4 h-4 text-[#A68A5B]" />
-                    <h2 className="font-serif text-lg font-semibold text-[#1C1917]">
+                    <PackageCheck className="w-4 h-4 text-[#C6F135]" />
+                    <h2 className="text-lg font-bold tracking-[-0.02em] text-[#F4F6F4]">
                       Etapa 5: Entrega Final ao Cliente
                     </h2>
                   </div>
                   {order.deliveredAt ? (
-                    <span className="text-xs text-[#1F6E4A] font-semibold">
+                    <span className="text-xs font-mono text-[#34D399] font-semibold">
                       Entregue em {formatDateTimeBR(order.deliveredAt)}
                     </span>
                   ) : null}
                 </div>
 
                 {order.deliveredAt ? (
-                  <div className="text-xs bg-[#D1FAE5]/40 border border-[#1F6E4A]/30 rounded-xl p-3 grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  <div className="text-xs bg-emerald-500/15 border border-emerald-400/30 rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div>
-                      <span className="text-[#57534E] block">Entregue por</span>
-                      <strong>{order.deliveredBy?.name || "Nao informado"}</strong>
+                      <span className="text-[#9CA8A1] block text-[10px] font-mono uppercase">
+                        Entregue por
+                      </span>
+                      <strong className="text-[#F4F6F4]">
+                        {order.deliveredBy?.name || "Nao informado"}
+                      </strong>
                     </div>
                     <div>
-                      <span className="text-[#57534E] block">Recebido por</span>
-                      <strong>{order.receivedByName || order.customerName}</strong>
+                      <span className="text-[#9CA8A1] block text-[10px] font-mono uppercase">
+                        Recebido por
+                      </span>
+                      <strong className="text-[#F4F6F4]">
+                        {order.receivedByName || order.customerName}
+                      </strong>
                     </div>
                     <div>
-                      <span className="text-[#57534E] block">Data e Hora</span>
-                      <strong>{formatDateTimeBR(order.deliveredAt)}</strong>
+                      <span className="text-[#9CA8A1] block text-[10px] font-mono uppercase">
+                        Data e Hora
+                      </span>
+                      <strong className="font-mono text-[#34D399]">
+                        {formatDateTimeBR(order.deliveredAt)}
+                      </strong>
                     </div>
                   </div>
                 ) : canDeliver ? (
-                  <div className="flex flex-col sm:flex-row gap-3 items-end bg-[#FAF7F2] p-4 rounded-xl border border-[#D6CFC2]">
+                  <div className="flex flex-col sm:flex-row gap-3 items-end bg-[#161C19] p-4 rounded-2xl border border-white/[0.08]">
                     <div className="flex-1 w-full">
-                      <label className="block text-[11px] font-semibold uppercase text-[#57534E] mb-1">
+                      <label className="block text-[10px] font-mono uppercase text-[#9CA8A1] mb-1.5">
                         Nome de quem retirou a peca
                       </label>
                       <input
                         type="text"
                         value={receivedByName}
                         onChange={(e) => setReceivedByName(e.target.value)}
-                        className="w-full h-10 px-3 rounded-lg border border-[#D6CFC2] bg-white text-sm"
+                        className="editorial-input w-full h-11 px-3 text-sm"
                       />
                     </div>
                     <button
@@ -1010,37 +1137,37 @@ export default function TailoringOrderDetailPage() {
                             receivedByName.trim() || order.customerName,
                         })
                       }
-                      className="h-10 px-5 rounded-lg bg-[#1C1917] text-[#FAF7F2] text-xs font-semibold cursor-pointer disabled:opacity-50"
+                      className="btn-volt h-11 px-5 text-xs uppercase tracking-wider cursor-pointer disabled:opacity-50"
                     >
                       Confirmar Entrega Final
                     </button>
                   </div>
                 ) : (
-                  <p className="text-xs text-[#78716C]">
+                  <p className="text-xs text-[#6E7B74]">
                     A entrega final e habilitada apos aprovacao no Controle de Qualidade (Etapa 4).
                   </p>
                 )}
               </section>
             </div>
 
-            {/* Coluna Lateral: Auditoria 08h00, Trava Tripla Financeira, Cancelamento e Logs */}
+            {/* Coluna Lateral */}
             <div className="lg:col-span-4 space-y-6">
-              {/* Painel Auditoria Diaria 08h00 */}
-              <section className="bg-white border border-[#D6CFC2] rounded-2xl p-5 shadow-xs space-y-3">
-                <div className="flex items-center justify-between border-b border-[#F3ECE1] pb-2">
+              {/* Auditoria Diaria 08h00 */}
+              <section className="editorial-card p-5 space-y-3.5">
+                <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
                   <div className="flex items-center gap-2">
-                    <ClipboardCheck className="w-4 h-4 text-[#A68A5B]" />
-                    <h2 className="font-serif text-base font-semibold text-[#1C1917]">
+                    <ClipboardCheck className="w-4 h-4 text-[#C6F135]" />
+                    <h2 className="text-base font-bold text-[#F4F6F4]">
                       Auditoria Diaria 08h00
                     </h2>
                   </div>
                   <span
-                    className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${
+                    className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${
                       order.dailyAuditStatus === "OK"
-                        ? "bg-[#D1FAE5] text-[#1F6E4A]"
+                        ? "bg-emerald-500/15 text-[#34D399] border-emerald-400/30"
                         : order.dailyAuditStatus === "ISSUE"
-                          ? "bg-[#FEE2E2] text-[#991B1B]"
-                          : "bg-[#FEF3C7] text-[#B45309]"
+                          ? "bg-rose-500/15 text-[#FCA5A5] border-rose-400/30"
+                          : "bg-amber-500/15 text-[#FBBF24] border-amber-400/30"
                     }`}
                   >
                     {DAILY_AUDIT_LABELS[order.dailyAuditStatus]}
@@ -1048,9 +1175,12 @@ export default function TailoringOrderDetailPage() {
                 </div>
 
                 {order.dailyAuditDate ? (
-                  <div className="text-xs text-[#44403C] bg-[#FAF7F2] p-3 rounded-lg border border-[#D6CFC2] space-y-1">
+                  <div className="text-xs text-[#9CA8A1] bg-[#161C19] p-3.5 rounded-xl border border-white/[0.08] space-y-1">
                     <p>
-                      Auditor(a): <strong>{order.dailyAuditBy?.name || "-"}</strong>
+                      Auditor(a):{" "}
+                      <strong className="text-[#F4F6F4]">
+                        {order.dailyAuditBy?.name || "-"}
+                      </strong>
                     </p>
                     <p>Data: {formatDateTimeBR(order.dailyAuditDate)}</p>
                     {order.dailyAuditNotes ? (
@@ -1060,11 +1190,11 @@ export default function TailoringOrderDetailPage() {
                 ) : null}
 
                 {isSelfSeller ? (
-                  <div className="p-3.5 rounded-xl bg-[#FEE2E2] border border-[#991B1B]/40 text-xs text-[#991B1B] flex items-start gap-2">
+                  <div className="p-3.5 rounded-xl bg-rose-500/15 border border-rose-400/35 text-xs text-[#FCA5A5] flex items-start gap-2.5">
                     <ShieldAlert className="w-5 h-5 shrink-0 mt-0.5" />
                     <div>
                       <p className="font-bold">Bloqueio Anti-Autoauditoria</p>
-                      <p className="mt-0.5">
+                      <p className="mt-1 leading-relaxed">
                         Voce e o(a) vendedor(a) desta OS. Pela regra de compliance, voce nao pode auditar a propria venda. Solicite a substituta ou a diretoria.
                       </p>
                     </div>
@@ -1076,14 +1206,14 @@ export default function TailoringOrderDetailPage() {
                       value={auditNotes}
                       onChange={(e) => setAuditNotes(e.target.value)}
                       placeholder="Observacoes da conferencia 08h00..."
-                      className="w-full h-9 px-3 rounded-lg border border-[#D6CFC2] bg-[#FAF7F2] text-xs"
+                      className="editorial-input w-full h-10 px-3 text-xs"
                     />
                     <div className="grid grid-cols-2 gap-2">
                       <button
                         type="button"
                         disabled={busyAction !== null}
                         onClick={() => handleAudit08h("OK")}
-                        className="h-9 rounded-lg bg-[#1F6E4A] text-white text-xs font-semibold cursor-pointer disabled:opacity-50"
+                        className="h-10 rounded-full bg-emerald-500 hover:bg-emerald-400 text-[#0A0D0C] text-xs font-bold cursor-pointer disabled:opacity-50"
                       >
                         Auditar OK
                       </button>
@@ -1091,61 +1221,58 @@ export default function TailoringOrderDetailPage() {
                         type="button"
                         disabled={busyAction !== null}
                         onClick={() => handleAudit08h("ISSUE")}
-                        className="h-9 rounded-lg bg-[#B45309] text-white text-xs font-semibold cursor-pointer disabled:opacity-50"
+                        className="h-10 rounded-full bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-[#FBBF24] text-xs font-bold cursor-pointer disabled:opacity-50"
                       >
-                        Sinalizar Divergencia
+                        Divergencia
                       </button>
                     </div>
                   </div>
                 ) : (
-                  <p className="text-xs text-[#78716C]">
+                  <p className="text-xs text-[#6E7B74]">
                     Disponivel apenas para Auditoria Comercial ou Diretoria (diferente do vendedor).
                   </p>
                 )}
               </section>
 
-              {/* Painel Supervisao e Batecao Financeira (Trava Tripla) */}
-              <section className="bg-white border border-[#D6CFC2] rounded-2xl p-5 shadow-xs space-y-3">
-                <div className="flex items-center justify-between border-b border-[#F3ECE1] pb-2">
+              {/* Trava Tripla Financeira */}
+              <section className="editorial-card p-5 space-y-3.5">
+                <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
                   <div className="flex items-center gap-2">
-                    <Wallet className="w-4 h-4 text-[#A68A5B]" />
-                    <h2 className="font-serif text-base font-semibold text-[#1C1917]">
+                    <Wallet className="w-4 h-4 text-[#C6F135]" />
+                    <h2 className="text-base font-bold text-[#F4F6F4]">
                       Supervisao e Financeiro
                     </h2>
                   </div>
                   {order.paymentReleased ? (
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#D1FAE5] text-[#1F6E4A] text-[11px] font-bold">
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-[#34D399] border border-emerald-400/30 text-[11px] font-bold">
                       <Unlock className="w-3 h-3" />
                       Liberado
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#FEF3C7] text-[#B45309] text-[11px] font-bold">
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-500/15 text-[#FBBF24] border border-amber-400/30 text-[11px] font-bold">
                       <Lock className="w-3 h-3" />
                       Travado
                     </span>
                   )}
                 </div>
 
-                <div className="text-xs space-y-2">
-                  <p className="text-[#57534E]">
+                <div className="text-xs space-y-2.5">
+                  <p className="text-[#9CA8A1]">
                     Valor informado do Atelie:{" "}
-                    <strong className="font-mono text-[#1C1917]">
+                    <strong className="font-mono text-[#F4F6F4]">
                       {formatCurrencyBRL(order.tailorServiceCost)}
                     </strong>
                   </p>
 
-                  <div className="space-y-1.5 bg-[#FAF7F2] p-3 rounded-xl border border-[#D6CFC2]">
-                    <p className="text-[11px] font-bold uppercase text-[#57534E] mb-1">
+                  <div className="space-y-2 bg-[#161C19] p-3.5 rounded-xl border border-white/[0.08]">
+                    <p className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#9CA8A1] mb-1">
                       Checklist Trava Tripla (3/3 obrigatorias)
                     </p>
                     <GateRow
                       label="1. Via 3 voltou assinada"
                       ok={gateVia3}
                     />
-                    <GateRow
-                      label="2. CQ Etapa 4 Aprovado"
-                      ok={gateQc}
-                    />
+                    <GateRow label="2. CQ Etapa 4 Aprovado" ok={gateQc} />
                     <GateRow
                       label="3. Auditoria 08h00 OK"
                       ok={gateAudit08}
@@ -1154,50 +1281,52 @@ export default function TailoringOrderDetailPage() {
                 </div>
 
                 {order.paymentReleased ? (
-                  <div className="p-3 rounded-xl bg-[#D1FAE5]/40 border border-[#1F6E4A]/30 text-xs text-[#1F6E4A] space-y-1">
+                  <div className="p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-xs text-[#34D399] space-y-1">
                     <p className="font-bold">Pagamento liberado</p>
                     <p>
                       Por {order.paymentReleasedBy?.name || "-"} em{" "}
                       {formatDateTimeBR(order.paymentReleasedAt)}
                     </p>
-                    {order.paymentNotes ? <p>Obs: {order.paymentNotes}</p> : null}
+                    {order.paymentNotes ? (
+                      <p>Obs: {order.paymentNotes}</p>
+                    ) : null}
                   </div>
                 ) : canFinanceRole && order.status !== "CANCELLED" ? (
-                  <div className="space-y-2 pt-1">
+                  <div className="space-y-2.5 pt-1">
                     <input
                       type="text"
                       value={paymentNotes}
                       onChange={(e) => setPaymentNotes(e.target.value)}
                       placeholder="Nota de liberacao / lote pagamento..."
-                      className="w-full h-9 px-3 rounded-lg border border-[#D6CFC2] bg-[#FAF7F2] text-xs"
+                      className="editorial-input w-full h-10 px-3 text-xs"
                     />
                     <button
                       type="button"
                       disabled={busyAction !== null || !allThreeGatesOk}
                       onClick={handleFinanceRelease}
-                      className="w-full h-10 rounded-lg bg-[#1C1917] hover:bg-[#292524] text-[#FAF7F2] text-xs font-semibold cursor-pointer disabled:opacity-45"
+                      className="btn-volt w-full h-11 text-xs uppercase tracking-wider cursor-pointer disabled:opacity-40"
                     >
                       {allThreeGatesOk
                         ? "Liberar Pagamento ao Atelie"
-                        : "Bloqueado: conclua as 3 travas acima"}
+                        : "Bloqueado: conclua as 3 travas"}
                     </button>
                   </div>
                 ) : (
-                  <p className="text-xs text-[#78716C]">
+                  <p className="text-xs text-[#6E7B74]">
                     Liberacao exclusiva para Financeiro ou Diretoria apos as 3 travas.
                   </p>
                 )}
               </section>
 
-              {/* Cancelamento Auditado (nunca deletar) */}
+              {/* Cancelamento Auditado */}
               {canCancelRole &&
               order.status !== "STAGE_5_DELIVERED" &&
               order.status !== "CANCELLED" ? (
-                <section className="bg-white border border-[#D6CFC2] rounded-2xl p-5 shadow-xs space-y-3">
+                <section className="editorial-card p-5 space-y-3">
                   <button
                     type="button"
                     onClick={() => setShowCancelBox((prev) => !prev)}
-                    className="w-full flex items-center justify-between text-xs font-semibold text-[#991B1B] cursor-pointer"
+                    className="w-full flex items-center justify-between text-xs font-semibold text-[#FCA5A5] cursor-pointer"
                   >
                     <span className="inline-flex items-center gap-1.5">
                       <Ban className="w-4 h-4" />
@@ -1207,8 +1336,8 @@ export default function TailoringOrderDetailPage() {
                   </button>
 
                   {showCancelBox ? (
-                    <div className="space-y-2 pt-1">
-                      <p className="text-[11px] text-[#57534E]">
+                    <div className="space-y-2.5 pt-1">
+                      <p className="text-[11px] text-[#9CA8A1]">
                         OSs nunca sao apagadas do sistema. O cancelamento preserva o historico integral.
                       </p>
                       <textarea
@@ -1216,7 +1345,7 @@ export default function TailoringOrderDetailPage() {
                         value={cancellationReason}
                         onChange={(e) => setCancellationReason(e.target.value)}
                         placeholder="Informe o motivo detalhado do cancelamento..."
-                        className="w-full p-2.5 rounded-lg border border-[#D6CFC2] bg-[#FAF7F2] text-xs"
+                        className="editorial-input w-full p-2.5 text-xs"
                       />
                       <button
                         type="button"
@@ -1229,7 +1358,7 @@ export default function TailoringOrderDetailPage() {
                             cancellationReason: cancellationReason.trim(),
                           })
                         }
-                        className="w-full h-9 rounded-lg bg-[#991B1B] text-white text-xs font-semibold cursor-pointer disabled:opacity-50"
+                        className="w-full h-10 rounded-full bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 text-[#FCA5A5] text-xs font-bold cursor-pointer disabled:opacity-50"
                       >
                         Confirmar Cancelamento Auditado
                       </button>
@@ -1239,7 +1368,7 @@ export default function TailoringOrderDetailPage() {
               ) : null}
 
               {order.status === "CANCELLED" ? (
-                <section className="bg-[#FEE2E2] border border-[#991B1B]/30 rounded-2xl p-4 text-xs text-[#991B1B]">
+                <section className="p-4 rounded-2xl bg-rose-500/15 border border-rose-400/35 text-xs text-[#FCA5A5]">
                   <p className="font-bold">OS Cancelada</p>
                   <p className="mt-1">
                     Motivo: {order.cancellationReason || "Nao informado"}
@@ -1248,16 +1377,16 @@ export default function TailoringOrderDetailPage() {
               ) : null}
 
               {/* Trilha de Auditoria Imutavel */}
-              <section className="bg-white border border-[#D6CFC2] rounded-2xl p-5 shadow-xs space-y-3">
-                <div className="flex items-center gap-2 border-b border-[#F3ECE1] pb-2">
-                  <History className="w-4 h-4 text-[#A68A5B]" />
-                  <h2 className="font-serif text-base font-semibold text-[#1C1917]">
+              <section className="editorial-card p-5 space-y-3">
+                <div className="flex items-center gap-2 border-b border-white/[0.08] pb-3">
+                  <History className="w-4 h-4 text-[#C6F135]" />
+                  <h2 className="text-base font-bold text-[#F4F6F4]">
                     Trilha de Auditoria Imutavel
                   </h2>
                 </div>
 
                 {auditLogs.length === 0 ? (
-                  <p className="text-xs text-[#78716C]">
+                  <p className="text-xs text-[#6E7B74]">
                     Nenhum evento registrado ainda.
                   </p>
                 ) : (
@@ -1265,17 +1394,17 @@ export default function TailoringOrderDetailPage() {
                     {auditLogs.map((log) => (
                       <li
                         key={log.id}
-                        className="p-2.5 rounded-lg bg-[#FAF7F2] border border-[#E7E5E4] text-xs"
+                        className="p-3 rounded-xl bg-[#161C19] border border-white/[0.07] text-xs"
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-mono font-semibold text-[#1C1917] text-[11px]">
+                          <span className="font-mono font-semibold text-[#C6F135] text-[11px]">
                             {log.action}
                           </span>
-                          <span className="text-[10px] text-[#78716C]">
+                          <span className="text-[10px] font-mono text-[#6E7B74]">
                             {formatDateTimeBR(log.createdAt)}
                           </span>
                         </div>
-                        <p className="text-[11px] text-[#57534E] mt-0.5">
+                        <p className="text-[11px] text-[#9CA8A1] mt-1">
                           Operador: {log.actor?.name || "Sistema"}
                         </p>
                       </li>
@@ -1306,38 +1435,36 @@ function StepPill({
 }) {
   return (
     <div
-      className={`p-3 rounded-xl border text-xs transition-colors ${
+      className={`p-3.5 rounded-2xl border text-xs transition-all ${
         active
-          ? "bg-[#1C1917] text-[#FAF7F2] border-[#A68A5B]"
+          ? "bg-[#083A18]/80 text-[#F4F6F4] border-[#C6F135] shadow-md"
           : done
-            ? "bg-[#D1FAE5]/40 text-[#1C1917] border-[#1F6E4A]/40"
-            : "bg-[#FAF7F2] text-[#57534E] border-[#D6CFC2]"
+            ? "bg-emerald-500/10 text-[#F4F6F4] border-emerald-400/30"
+            : "bg-[#161C19] text-[#9CA8A1] border-white/[0.08]"
       }`}
     >
       <div className="flex items-center justify-between gap-1">
         <span
-          className={`font-mono font-bold text-[11px] ${
-            active ? "text-[#A68A5B]" : done ? "text-[#1F6E4A]" : "text-[#78716C]"
+          className={`font-mono font-bold text-[10px] tracking-wider ${
+            active
+              ? "text-[#C6F135]"
+              : done
+                ? "text-[#34D399]"
+                : "text-[#6E7B74]"
           }`}
         >
-          ETAPA {num}
+          ETAPA 0{num}
         </span>
         {done ? (
           <CheckCircle2
             className={`w-3.5 h-3.5 ${
-              active ? "text-[#A68A5B]" : "text-[#1F6E4A]"
+              active ? "text-[#C6F135]" : "text-[#34D399]"
             }`}
           />
         ) : null}
       </div>
-      <p className="font-semibold mt-1">{title}</p>
-      <p
-        className={`text-[11px] mt-0.5 truncate ${
-          active ? "text-[#D6CFC2]" : "text-[#78716C]"
-        }`}
-      >
-        {detail}
-      </p>
+      <p className="font-bold mt-1.5 text-[#F4F6F4]">{title}</p>
+      <p className="text-[11px] mt-0.5 truncate text-[#9CA8A1]">{detail}</p>
     </div>
   );
 }
@@ -1345,10 +1472,10 @@ function StepPill({
 function GateRow({ label, ok }: { label: string; ok: boolean }) {
   return (
     <div className="flex items-center justify-between gap-2 text-xs">
-      <span className={ok ? "text-[#1C1917]" : "text-[#78716C]"}>{label}</span>
+      <span className={ok ? "text-[#F4F6F4]" : "text-[#6E7B74]"}>{label}</span>
       <span
-        className={`font-semibold ${
-          ok ? "text-[#1F6E4A]" : "text-[#991B1B]"
+        className={`font-mono font-bold ${
+          ok ? "text-[#34D399]" : "text-[#FCA5A5]"
         }`}
       >
         {ok ? "OK" : "Pendente"}
