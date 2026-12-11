@@ -13,6 +13,7 @@ const eslintConfig = defineConfig([
     "build/**",
     "coverage/**",
     ".agents/**",
+    ".gemini/**",
     "public/uploads/**",
     "next-env.d.ts",
   ]),
