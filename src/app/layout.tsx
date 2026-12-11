@@ -1,15 +1,22 @@
 import type { Metadata, Viewport } from "next";
 import {
-  JetBrains_Mono,
+  Bricolage_Grotesque,
   Playfair_Display,
-  Plus_Jakarta_Sans,
+  Poppins,
+  Source_Code_Pro,
 } from "next/font/google";
 import "./globals.css";
 
-const plusJakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-display",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["500", "600", "700", "800"],
+});
+
+const poppins = Poppins({
+  variable: "--font-body",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
 const playfair = Playfair_Display({
@@ -18,7 +25,7 @@ const playfair = Playfair_Display({
   weight: ["500", "600", "700"],
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const sourceCodePro = Source_Code_Pro({
   variable: "--font-mono-code",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
@@ -35,13 +42,13 @@ export const metadata: Metadata = {
   },
   appleWebApp: {
     capable: true,
-    statusBarStyle: "black-translucent",
+    statusBarStyle: "default",
     title: "MR. WICK OS",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0A0D0C",
+  themeColor: "#083A18",
   width: "device-width",
   initialScale: 1,
 };
@@ -54,9 +61,9 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
-      className={`${plusJakarta.variable} ${playfair.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${bricolage.variable} ${poppins.variable} ${playfair.variable} ${sourceCodePro.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-[#0A0D0C] text-[#F4F6F4] font-sans flex flex-col selection:bg-[#C6F135] selection:text-[#0A0D0C]">
+      <body className="min-h-full bg-[#F6F4EE] text-[#16211A] font-sans flex flex-col selection:bg-[#083A18] selection:text-[#F6F4EE]">
         {children}
       </body>
     </html>

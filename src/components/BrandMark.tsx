@@ -4,23 +4,21 @@ import React from "react";
 
 interface BrandMarkProps {
   className?: string;
-  variant?: "forest" | "volt" | "mono";
+  variant?: "forest" | "paper";
 }
 
 export function BrandMark({
-  className = "w-9 h-9",
+  className = "w-10 h-10",
   variant = "forest",
 }: BrandMarkProps) {
   const bgClass =
-    variant === "volt"
-      ? "bg-[#C6F135] text-[#0A0D0C]"
-      : variant === "mono"
-        ? "bg-[#1C1917] text-[#FAF7F2]"
-        : "bg-[#083A18] text-[#F4F6F4] border border-[#C6F135]/35";
+    variant === "paper"
+      ? "bg-[#FFFFFF] text-[#083A18] border-[1.5px] border-[#16211A]"
+      : "bg-[#083A18] text-[#F6F4EE] border-[1.5px] border-[#16211A]";
 
   return (
     <div
-      className={`${className} rounded-xl flex items-center justify-center shrink-0 shadow-sm ${bgClass}`}
+      className={`${className} rounded-2xl flex items-center justify-center shrink-0 shadow-[2px_2px_0px_#16211A] ${bgClass}`}
       aria-hidden="true"
     >
       <svg
@@ -53,15 +51,15 @@ export function BrandLockup({
       <BrandMark className={compact ? "w-9 h-9" : "w-10 h-10"} />
       <div className="leading-tight min-w-0">
         <div className="flex items-center gap-2">
-          <span className="font-sans text-base sm:text-lg font-extrabold tracking-[-0.03em] text-[#F4F6F4] uppercase">
-            MR. WICK
+          <span className="font-display text-lg sm:text-xl font-extrabold tracking-[-0.03em] text-[#16211A]">
+            Mr. WICK
           </span>
-          <span className="text-[10px] font-mono font-semibold uppercase tracking-[0.16em] px-2 py-0.5 rounded-full bg-[#C6F135]/15 text-[#C6F135] border border-[#C6F135]/35">
+          <span className="text-[10px] font-mono font-bold uppercase tracking-[0.12em] px-2 py-0.5 rounded-full bg-[#D9F25C] text-[#16211A] border border-[#16211A]">
             OS
           </span>
         </div>
         {!compact ? (
-          <p className="hidden sm:block text-[11px] text-[#9CA8A1] truncate mt-0.5">
+          <p className="hidden sm:block text-[11px] text-[#516056] truncate mt-0.5">
             {subtitle}
           </p>
         ) : null}

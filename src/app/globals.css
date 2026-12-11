@@ -1,127 +1,133 @@
 @import "tailwindcss";
 
 :root {
-  --bg-canvas: #0a0d0c;
-  --bg-surface: #121715;
-  --bg-surface-elevated: #181f1c;
-  --bg-surface-hover: #1e2723;
-  --border-subtle: rgba(255, 255, 255, 0.09);
-  --border-strong: rgba(255, 255, 255, 0.16);
+  --bg-canvas: #f6f4ee;
+  --bg-surface: #ffffff;
+  --bg-cream: #ede8dc;
+  --bg-sage-soft: #e7efe9;
+
+  --ink-primary: #16211a;
+  --ink-secondary: #516056;
+  --ink-muted: #76847b;
 
   --brand-forest: #083a18;
-  --brand-forest-soft: rgba(8, 58, 24, 0.55);
-  --accent-volt: #c6f135;
-  --accent-volt-hover: #d5f65f;
-  --accent-bronze: #b89b6a;
+  --brand-forest-hover: #0d5123;
+  --accent-pistachio: #d9f25c;
+  --accent-terracotta: #c86d3b;
+  --accent-bronze: #a68a5b;
 
-  --text-primary: #f4f6f4;
-  --text-secondary: #9ca8a1;
-  --text-muted: #6e7b74;
-
-  --status-success: #34d399;
-  --status-warning: #fbbf24;
-  --status-danger: #f87171;
-  --status-info: #60a5fa;
+  --border-ink: #16211a;
+  --border-soft: #d7d0c1;
 }
 
 @theme inline {
   --color-background: var(--bg-canvas);
-  --color-foreground: var(--text-primary);
-  --color-canvas: var(--bg-canvas);
-  --color-surface: var(--bg-surface);
-  --color-surface-elevated: var(--bg-surface-elevated);
+  --color-foreground: var(--ink-primary);
   --color-forest: var(--brand-forest);
-  --color-volt: var(--accent-volt);
+  --color-pistachio: var(--accent-pistachio);
+  --color-cream: var(--bg-cream);
   --color-bronze: var(--accent-bronze);
-  --color-charcoal: #1c1917;
-  --color-paper: #faf7f2;
-  --color-cream: #f3ece1;
-  --font-sans: var(--font-jakarta), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: var(--font-display), "Poppins", system-ui, sans-serif;
+  --font-sans: var(--font-body), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-serif: var(--font-playfair), Georgia, "Times New Roman", serif;
   --font-mono: var(--font-mono-code), ui-monospace, SFMono-Regular, monospace;
 }
 
 body {
   background-color: var(--bg-canvas);
-  background-image:
-    radial-gradient(ellipse 80% 45% at 50% -10%, rgba(8, 58, 24, 0.45), transparent 70%),
-    radial-gradient(circle at 90% 15%, rgba(198, 241, 53, 0.06), transparent 40%);
-  color: var(--text-primary);
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  color: var(--ink-primary);
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display), "Poppins", system-ui, sans-serif;
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-.editorial-card {
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
+.atelier-card {
+  background-color: #ffffff;
+  border: 1.5px solid #16211a;
   border-radius: 1.25rem;
-  box-shadow: 0 18px 48px -28px rgba(0, 0, 0, 0.75);
+  box-shadow: 3px 3px 0px #d8d1c2;
 }
 
-.editorial-card-elevated {
-  background-color: var(--bg-surface-elevated);
-  border: 1px solid var(--border-strong);
-  border-radius: 1rem;
+.atelier-card-strong {
+  background-color: #ffffff;
+  border: 1.5px solid #16211a;
+  border-radius: 1.5rem;
+  box-shadow: 4px 4px 0px #16211a;
 }
 
-.editorial-input {
-  background-color: #0e1311;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #f4f6f4;
-  border-radius: 0.75rem;
-  transition: border-color 150ms ease, box-shadow 150ms ease;
+.atelier-card-soft {
+  background-color: #ede8dc;
+  border: 1.5px solid #cfc7b5;
+  border-radius: 1.15rem;
 }
 
-.editorial-input::placeholder {
-  color: #6e7b74;
+.atelier-input {
+  background-color: #fbfaf6;
+  border: 1.5px solid #cfc7b5;
+  color: #16211a;
+  border-radius: 0.85rem;
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
 }
 
-.editorial-input:focus {
+.atelier-input::placeholder {
+  color: #76847b;
+}
+
+.atelier-input:focus {
   outline: none;
-  border-color: #c6f135;
-  box-shadow: 0 0 0 3px rgba(198, 241, 53, 0.16);
+  background-color: #ffffff;
+  border-color: #083a18;
+  box-shadow: 0 0 0 3px rgba(8, 58, 24, 0.14);
 }
 
-.btn-volt {
-  background-color: #c6f135;
-  color: #0a0d0c;
-  font-weight: 700;
+.btn-forest {
+  background-color: #083a18;
+  color: #f6f4ee;
+  font-weight: 600;
+  border: 1.5px solid #083a18;
   border-radius: 9999px;
-  transition: background-color 150ms ease, transform 120ms ease, box-shadow 150ms ease;
+  box-shadow: 2px 2px 0px #16211a;
+  transition: transform 120ms ease, background-color 150ms ease, box-shadow 120ms ease;
 }
 
-.btn-volt:hover:not(:disabled) {
-  background-color: #d5f65f;
-  box-shadow: 0 8px 24px -6px rgba(198, 241, 53, 0.4);
+.btn-forest:hover:not(:disabled) {
+  background-color: #0d5123;
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0px #16211a;
 }
 
-.btn-volt:active:not(:disabled) {
-  transform: scale(0.98);
+.btn-forest:active:not(:disabled) {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0px #16211a;
 }
 
-.btn-glass {
-  background-color: rgba(255, 255, 255, 0.05);
-  color: #f4f6f4;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+.btn-paper {
+  background-color: #ffffff;
+  color: #16211a;
+  font-weight: 600;
+  border: 1.5px solid #16211a;
   border-radius: 9999px;
-  transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
+  box-shadow: 2px 2px 0px #d8d1c2;
+  transition: transform 120ms ease, background-color 150ms ease, box-shadow 120ms ease;
 }
 
-.btn-glass:hover:not(:disabled) {
-  background-color: rgba(255, 255, 255, 0.1);
-  border-color: rgba(198, 241, 53, 0.4);
+.btn-paper:hover:not(:disabled) {
+  background-color: #ede8dc;
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0px #16211a;
 }
 
-.btn-glass:active:not(:disabled) {
-  transform: scale(0.98);
-}
-
-.dot-accent-grid {
-  background-image: radial-gradient(rgba(198, 241, 53, 0.55) 1.5px, transparent 1.5px);
-  background-size: 8px 8px;
+.btn-paper:active:not(:disabled) {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0px #16211a;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -143,7 +149,6 @@ body {
   html,
   body {
     background: #ffffff !important;
-    background-image: none !important;
     color: #000000 !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;

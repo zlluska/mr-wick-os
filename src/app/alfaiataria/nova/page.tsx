@@ -286,37 +286,39 @@ export default function NewTailoringOrderPage() {
           <div>
             <Link
               href="/alfaiataria"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#9CA8A1] hover:text-[#C6F135] mb-1.5 transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#516056] hover:text-[#083A18] mb-1.5 transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               Voltar para Ordens de Servico
             </Link>
-            <h1 className="text-3xl font-bold tracking-[-0.03em] text-[#F4F6F4]">
+            <h1 className="font-display text-3xl font-extrabold tracking-[-0.02em] text-[#16211A]">
               Nova Ordem de Servico{" "}
-              <span className="text-[#C6F135]">(Etapa 1)</span>
+              <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#D9F25C] border border-[#16211A] text-sm align-middle">
+                Etapa 1: Entrada
+              </span>
             </h1>
-            <p className="text-xs text-[#9CA8A1] mt-1">
+            <p className="text-xs text-[#516056] mt-1">
               Preencha uma unica vez para gerar automaticamente as 3 Vias A4 e a Etiqueta de Cabide com QR Code.
             </p>
           </div>
         </div>
 
         {errorMsg ? (
-          <div className="flex items-start gap-2.5 p-4 rounded-2xl bg-rose-500/15 border border-rose-400/35 text-sm text-[#FCA5A5]">
+          <div className="flex items-start gap-2.5 p-4 rounded-2xl bg-[#FEE2E2] border-[1.5px] border-[#991B1B] text-sm text-[#991B1B] font-medium">
             <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
             <span>{errorMsg}</span>
           </div>
         ) : null}
 
         {/* Bloco 1: Cliente, Vendedor e Prazos */}
-        <section className="editorial-card p-5 sm:p-6 space-y-5">
-          <h2 className="text-lg font-bold tracking-[-0.02em] text-[#F4F6F4] border-b border-white/[0.08] pb-3">
+        <section className="atelier-card p-5 sm:p-6 space-y-5">
+          <h2 className="font-display text-lg font-bold text-[#16211A] border-b border-[#EDE8DC] pb-3">
             1. Dados do Cliente e Atendimento
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             <div>
-              <label className="block text-[10px] font-mono uppercase tracking-[0.14em] text-[#9CA8A1] mb-1.5">
+              <label className="block text-xs font-semibold text-[#516056] mb-1.5">
                 Nome Completo do Cliente *
               </label>
               <input
@@ -324,12 +326,12 @@ export default function NewTailoringOrderPage() {
                 value={customerName}
                 onChange={(e) => setCustomerName(e.target.value)}
                 placeholder="Ex.: Carlos Henrique Almeida"
-                className="editorial-input w-full h-11 px-3.5 text-sm"
+                className="atelier-input w-full h-11 px-3.5 text-sm"
               />
             </div>
 
             <div>
-              <label className="block text-[10px] font-mono uppercase tracking-[0.14em] text-[#9CA8A1] mb-1.5">
+              <label className="block text-xs font-semibold text-[#516056] mb-1.5">
                 Telefone / WhatsApp do Cliente *
               </label>
               <input
@@ -337,18 +339,18 @@ export default function NewTailoringOrderPage() {
                 value={customerPhone}
                 onChange={(e) => setCustomerPhone(e.target.value)}
                 placeholder="(87) 99999-0000"
-                className="editorial-input w-full h-11 px-3.5 text-sm"
+                className="atelier-input w-full h-11 px-3.5 text-sm"
               />
             </div>
 
             <div>
-              <label className="block text-[10px] font-mono uppercase tracking-[0.14em] text-[#9CA8A1] mb-1.5">
+              <label className="block text-xs font-semibold text-[#516056] mb-1.5">
                 Vendedor(a) Responsavel *
               </label>
               <select
                 value={effectiveSellerId}
                 onChange={(e) => setSellerId(e.target.value)}
-                className="editorial-input w-full h-11 px-3.5 text-sm"
+                className="atelier-input w-full h-11 px-3.5 py-0 leading-normal text-sm"
               >
                 <option value="">Selecione...</option>
                 {sellers.map((u) => (
@@ -360,7 +362,7 @@ export default function NewTailoringOrderPage() {
             </div>
 
             <div>
-              <label className="block text-[10px] font-mono uppercase tracking-[0.14em] text-[#9CA8A1] mb-1.5">
+              <label className="block text-xs font-semibold text-[#516056] mb-1.5">
                 Contato do Vendedor (opcional)
               </label>
               <input
@@ -368,52 +370,52 @@ export default function NewTailoringOrderPage() {
                 value={sellerPhone}
                 onChange={(e) => setSellerPhone(e.target.value)}
                 placeholder="(87) 99999-0001"
-                className="editorial-input w-full h-11 px-3.5 text-sm"
+                className="atelier-input w-full h-11 px-3.5 text-sm"
               />
             </div>
 
             <div>
-              <label className="block text-[10px] font-mono uppercase tracking-[0.14em] text-[#9CA8A1] mb-1.5">
+              <label className="block text-xs font-semibold text-[#516056] mb-1.5">
                 Data da Compra *
               </label>
               <input
                 type="date"
                 value={purchasedAt}
                 onChange={(e) => setPurchasedAt(e.target.value)}
-                className="editorial-input w-full h-11 px-3.5 text-sm"
+                className="atelier-input w-full h-11 px-3.5 text-sm"
               />
             </div>
 
             <div>
-              <label className="block text-[10px] font-mono uppercase tracking-[0.14em] text-[#9CA8A1] mb-1.5">
+              <label className="block text-xs font-semibold text-[#516056] mb-1.5">
                 Retorno Previsto para Loja *
               </label>
               <input
                 type="date"
                 value={expectedReturnAt}
                 onChange={(e) => setExpectedReturnAt(e.target.value)}
-                className="editorial-input w-full h-11 px-3.5 text-sm"
+                className="atelier-input w-full h-11 px-3.5 text-sm"
               />
             </div>
           </div>
 
           <div className="flex flex-wrap gap-6 pt-1">
-            <label className="inline-flex items-center gap-2.5 text-sm text-[#F4F6F4] cursor-pointer">
+            <label className="inline-flex items-center gap-2.5 text-sm text-[#16211A] cursor-pointer">
               <input
                 type="checkbox"
                 checked={hasPriorImperfection}
                 onChange={(e) => setHasPriorImperfection(e.target.checked)}
-                className="w-4 h-4 accent-[#C6F135]"
+                className="w-4 h-4 accent-[#083A18]"
               />
               <span>Peca(s) possuem imperfeicao previa registrada</span>
             </label>
 
-            <label className="inline-flex items-center gap-2.5 text-sm text-[#F4F6F4] cursor-pointer">
+            <label className="inline-flex items-center gap-2.5 text-sm text-[#16211A] cursor-pointer">
               <input
                 type="checkbox"
                 checked={customerConfirmedEntry}
                 onChange={(e) => setCustomerConfirmedEntry(e.target.checked)}
-                className="w-4 h-4 accent-[#C6F135]"
+                className="w-4 h-4 accent-[#083A18]"
               />
               <span>Cliente conferiu e confirmou a marcacao em loja</span>
             </label>
@@ -421,15 +423,15 @@ export default function NewTailoringOrderPage() {
         </section>
 
         {/* Bloco 2: Itens 1 a 10 */}
-        <section className="editorial-card p-5 sm:p-6 space-y-5">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-white/[0.08] pb-3">
+        <section className="atelier-card p-5 sm:p-6 space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-[#EDE8DC] pb-3">
             <div>
-              <h2 className="text-lg font-bold tracking-[-0.02em] text-[#F4F6F4]">
+              <h2 className="font-display text-lg font-bold text-[#16211A]">
                 2. Pecas e Ajustes Solicitados (Itens 1 a 10)
               </h2>
-              <p className="text-xs text-[#9CA8A1] mt-0.5">
+              <p className="text-xs text-[#516056] mt-0.5">
                 Total de pecas somadas:{" "}
-                <strong className="font-mono text-[#C6F135]">
+                <strong className="font-mono text-[#083A18]">
                   {totalPieces}
                 </strong>
               </p>
@@ -438,9 +440,9 @@ export default function NewTailoringOrderPage() {
               type="button"
               onClick={addItemRow}
               disabled={items.length >= 10}
-              className="btn-glass inline-flex items-center gap-1.5 px-4 min-h-[40px] text-xs font-semibold cursor-pointer disabled:opacity-45"
+              className="btn-paper inline-flex items-center gap-1.5 px-4 min-h-[40px] text-xs cursor-pointer disabled:opacity-45"
             >
-              <Plus className="w-4 h-4 text-[#C6F135]" />
+              <Plus className="w-4 h-4 text-[#083A18]" />
               <span>Adicionar Item ({items.length}/10)</span>
             </button>
           </div>
@@ -449,19 +451,19 @@ export default function NewTailoringOrderPage() {
             {items.map((item, index) => (
               <div
                 key={item.itemNumber}
-                className="p-4 rounded-2xl border border-white/[0.09] bg-[#161C19] grid grid-cols-1 lg:grid-cols-12 gap-3 items-start"
+                className="p-4 rounded-2xl border border-[#CFC7B5] bg-[#FBF9F5] grid grid-cols-1 lg:grid-cols-12 gap-3 items-start"
               >
                 <div className="lg:col-span-1 flex items-center justify-between lg:block">
-                  <span className="text-[10px] font-mono uppercase text-[#6E7B74] block">
+                  <span className="text-[10px] font-mono uppercase text-[#76847B] block">
                     Item
                   </span>
-                  <span className="font-mono text-sm font-bold text-[#C6F135]">
+                  <span className="font-mono text-sm font-bold text-[#083A18]">
                     #{String(item.itemNumber).padStart(2, "0")}
                   </span>
                 </div>
 
                 <div className="lg:col-span-1">
-                  <label className="block text-[10px] font-mono uppercase text-[#9CA8A1] mb-1">
+                  <label className="block text-[11px] font-semibold text-[#516056] mb-1">
                     Qtd
                   </label>
                   <input
@@ -474,12 +476,12 @@ export default function NewTailoringOrderPage() {
                         quantity: Math.max(1, Number(e.target.value) || 1),
                       })
                     }
-                    className="editorial-input w-full h-10 px-2.5 text-sm font-mono"
+                    className="atelier-input w-full h-10 px-2.5 text-sm font-mono"
                   />
                 </div>
 
                 <div className="lg:col-span-4">
-                  <label className="block text-[10px] font-mono uppercase text-[#9CA8A1] mb-1">
+                  <label className="block text-[11px] font-semibold text-[#516056] mb-1">
                     Peca (Modelo / Cor / Tam) *
                   </label>
                   <input
@@ -489,12 +491,12 @@ export default function NewTailoringOrderPage() {
                       updateItem(index, { garmentDescription: e.target.value })
                     }
                     placeholder="Ex.: Paleto Slim Azul Marinho Tam 50"
-                    className="editorial-input w-full h-10 px-3 text-sm"
+                    className="atelier-input w-full h-10 px-3 text-sm"
                   />
                 </div>
 
                 <div className="lg:col-span-3">
-                  <label className="block text-[10px] font-mono uppercase text-[#9CA8A1] mb-1">
+                  <label className="block text-[11px] font-semibold text-[#516056] mb-1">
                     Ajuste Solicitado *
                   </label>
                   <input
@@ -504,12 +506,12 @@ export default function NewTailoringOrderPage() {
                       updateItem(index, { adjustmentRequested: e.target.value })
                     }
                     placeholder="Ex.: Subir manga 2 cm e acinturar"
-                    className="editorial-input w-full h-10 px-3 text-sm"
+                    className="atelier-input w-full h-10 px-3 text-sm"
                   />
                 </div>
 
                 <div className="lg:col-span-2">
-                  <label className="block text-[10px] font-mono uppercase text-[#9CA8A1] mb-1">
+                  <label className="block text-[11px] font-semibold text-[#516056] mb-1">
                     Imperfeicao Previa / Obs
                   </label>
                   <input
@@ -519,7 +521,7 @@ export default function NewTailoringOrderPage() {
                       updateItem(index, { priorImperfection: e.target.value })
                     }
                     placeholder="Opcional"
-                    className="editorial-input w-full h-10 px-3 text-sm"
+                    className="atelier-input w-full h-10 px-3 text-sm"
                   />
                 </div>
 
@@ -528,7 +530,7 @@ export default function NewTailoringOrderPage() {
                     type="button"
                     onClick={() => removeItemRow(index)}
                     disabled={items.length <= 1}
-                    className="p-2 rounded-lg text-[#FCA5A5] hover:bg-rose-500/20 disabled:opacity-30 cursor-pointer"
+                    className="p-2 rounded-lg text-[#991B1B] hover:bg-[#FEE2E2] disabled:opacity-30 cursor-pointer"
                     title="Remover item"
                   >
                     <Trash2 className="w-4 h-4" />
@@ -540,18 +542,18 @@ export default function NewTailoringOrderPage() {
         </section>
 
         {/* Bloco 3: Medidas Tradicionais em cm */}
-        <section className="editorial-card p-5 sm:p-6 space-y-5">
-          <div className="flex items-center gap-2 border-b border-white/[0.08] pb-3">
-            <Ruler className="w-5 h-5 text-[#C6F135]" />
-            <h2 className="text-lg font-bold tracking-[-0.02em] text-[#F4F6F4]">
+        <section className="atelier-card p-5 sm:p-6 space-y-5">
+          <div className="flex items-center gap-2 border-b border-[#EDE8DC] pb-3">
+            <Ruler className="w-5 h-5 text-[#083A18]" />
+            <h2 className="font-display text-lg font-bold text-[#16211A]">
               3. Medidas Tradicionais (em cm)
             </h2>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
             {/* Camisa / Paleto */}
-            <div className="p-4 rounded-2xl border border-white/[0.08] bg-[#161C19] space-y-3">
-              <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#C6F135]">
+            <div className="p-4 rounded-2xl border border-[#CFC7B5] bg-[#FBF9F5] space-y-3">
+              <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#083A18]">
                 Camisa / Paleto
               </h3>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -594,7 +596,7 @@ export default function NewTailoringOrderPage() {
                 />
               </div>
               <div>
-                <label className="block text-[10px] font-mono uppercase text-[#9CA8A1] mb-1">
+                <label className="block text-[11px] font-semibold text-[#516056] mb-1">
                   Ombro / Costas / Obs
                 </label>
                 <input
@@ -602,14 +604,14 @@ export default function NewTailoringOrderPage() {
                   value={shirtShoulderNotes}
                   onChange={(e) => setShirtShoulderNotes(e.target.value)}
                   placeholder="Ex.: Tirar sobra nas costas"
-                  className="editorial-input w-full h-10 px-3 text-sm"
+                  className="atelier-input w-full h-10 px-3 text-sm"
                 />
               </div>
             </div>
 
             {/* Calca */}
-            <div className="p-4 rounded-2xl border border-white/[0.08] bg-[#161C19] space-y-3">
-              <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#C6F135]">
+            <div className="p-4 rounded-2xl border border-[#CFC7B5] bg-[#FBF9F5] space-y-3">
+              <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#083A18]">
                 Calca
               </h3>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -642,7 +644,7 @@ export default function NewTailoringOrderPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                 <div>
-                  <span className="block text-[10px] font-mono uppercase text-[#9CA8A1] mb-1.5">
+                  <span className="block text-[11px] font-semibold text-[#516056] mb-1.5">
                     Tipo de Barra
                   </span>
                   <div className="flex gap-2">
@@ -653,10 +655,10 @@ export default function NewTailoringOrderPage() {
                         onClick={() =>
                           setPantsHemType((prev) => (prev === opt ? "" : opt))
                         }
-                        className={`flex-1 h-10 rounded-xl border text-xs font-semibold cursor-pointer transition-colors ${
+                        className={`flex-1 h-10 rounded-xl border-[1.5px] text-xs font-semibold cursor-pointer transition-colors ${
                           pantsHemType === opt
-                            ? "bg-[#C6F135] text-[#0A0D0C] border-[#C6F135]"
-                            : "bg-white/[0.04] text-[#9CA8A1] border-white/[0.1]"
+                            ? "bg-[#083A18] text-[#F6F4EE] border-[#16211A]"
+                            : "bg-white text-[#516056] border-[#CFC7B5]"
                         }`}
                       >
                         {opt === "NORMAL" ? "Normal" : "Italiana"}
@@ -666,7 +668,7 @@ export default function NewTailoringOrderPage() {
                 </div>
 
                 <div>
-                  <span className="block text-[10px] font-mono uppercase text-[#9CA8A1] mb-1.5">
+                  <span className="block text-[11px] font-semibold text-[#516056] mb-1.5">
                     Ajuste na Cintura
                   </span>
                   <div className="flex gap-2">
@@ -680,10 +682,10 @@ export default function NewTailoringOrderPage() {
                               prev === opt ? "" : opt,
                             )
                           }
-                          className={`flex-1 h-10 rounded-xl border text-xs font-semibold cursor-pointer transition-colors ${
+                          className={`flex-1 h-10 rounded-xl border-[1.5px] text-xs font-semibold cursor-pointer transition-colors ${
                             pantsWaistAction === opt
-                              ? "bg-[#C6F135] text-[#0A0D0C] border-[#C6F135]"
-                              : "bg-white/[0.04] text-[#9CA8A1] border-white/[0.1]"
+                              ? "bg-[#083A18] text-[#F6F4EE] border-[#16211A]"
+                              : "bg-white text-[#516056] border-[#CFC7B5]"
                           }`}
                         >
                           {opt === "APERTAR" ? "Apertar" : "Soltar"}
@@ -697,7 +699,7 @@ export default function NewTailoringOrderPage() {
           </div>
 
           <div>
-            <label className="block text-[10px] font-mono uppercase tracking-[0.14em] text-[#9CA8A1] mb-1.5">
+            <label className="block text-xs font-semibold text-[#516056] mb-1.5">
               Observacoes Gerais da OS
             </label>
             <textarea
@@ -705,20 +707,20 @@ export default function NewTailoringOrderPage() {
               value={generalNotes}
               onChange={(e) => setGeneralNotes(e.target.value)}
               placeholder="Informacoes adicionais para o atelie ou entrega..."
-              className="editorial-input w-full p-3 text-sm"
+              className="atelier-input w-full p-3 text-sm"
             />
           </div>
         </section>
 
         {/* Bloco 4: Fotos de Imperfeicao Previa */}
-        <section className="editorial-card p-5 sm:p-6 space-y-4">
-          <div className="flex items-center gap-2.5 border-b border-white/[0.08] pb-3">
-            <Camera className="w-5 h-5 text-[#C6F135]" />
+        <section className="atelier-card p-5 sm:p-6 space-y-4">
+          <div className="flex items-center gap-2.5 border-b border-[#EDE8DC] pb-3">
+            <Camera className="w-5 h-5 text-[#083A18]" />
             <div>
-              <h2 className="text-lg font-bold tracking-[-0.02em] text-[#F4F6F4]">
+              <h2 className="font-display text-lg font-bold text-[#16211A]">
                 4. Registro Fotografico de Imperfeicao Previa
               </h2>
-              <p className="text-xs text-[#9CA8A1]">
+              <p className="text-xs text-[#516056]">
                 As imagens sao comprimidas automaticamente no navegador via Canvas antes do envio.
               </p>
             </div>
@@ -736,7 +738,7 @@ export default function NewTailoringOrderPage() {
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-3 pt-2">
           <Link
             href="/alfaiataria"
-            className="btn-glass px-6 min-h-[48px] flex items-center justify-center text-sm font-semibold"
+            className="btn-paper px-6 min-h-[48px] flex items-center justify-center text-sm"
           >
             Cancelar
           </Link>
@@ -744,18 +746,18 @@ export default function NewTailoringOrderPage() {
             type="button"
             disabled={submitting}
             onClick={() => submitOrder(false)}
-            className="btn-glass inline-flex items-center justify-center gap-2 px-6 min-h-[48px] text-sm font-semibold cursor-pointer disabled:opacity-50"
+            className="btn-paper inline-flex items-center justify-center gap-2 px-6 min-h-[48px] text-sm cursor-pointer disabled:opacity-50"
           >
-            <Save className="w-4 h-4 text-[#C6F135]" />
+            <Save className="w-4 h-4 text-[#083A18]" />
             <span>{submitting ? "Salvando..." : "Salvar OS"}</span>
           </button>
           <button
             type="button"
             disabled={submitting}
             onClick={() => submitOrder(true)}
-            className="btn-volt inline-flex items-center justify-center gap-2 px-7 min-h-[48px] text-xs uppercase tracking-wider cursor-pointer disabled:opacity-50"
+            className="btn-forest inline-flex items-center justify-center gap-2 px-7 min-h-[48px] text-sm cursor-pointer disabled:opacity-50"
           >
-            <Printer className="w-4 h-4" />
+            <Printer className="w-4 h-4 text-[#D9F25C]" />
             <span>
               {submitting
                 ? "Salvando e gerando..."
@@ -783,7 +785,7 @@ function MeasureInput({
 }) {
   return (
     <div>
-      <label className="block text-[10px] font-mono uppercase text-[#9CA8A1] mb-1">
+      <label className="block text-[11px] font-semibold text-[#516056] mb-1">
         {label}
       </label>
       <input
@@ -792,7 +794,7 @@ function MeasureInput({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="editorial-input w-full h-10 px-2.5 text-xs font-mono"
+        className="atelier-input w-full h-10 px-2.5 text-xs font-mono"
       />
     </div>
   );

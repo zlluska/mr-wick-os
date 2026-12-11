@@ -117,16 +117,16 @@ export default function AppShell({
 
   if (effectiveLoadingAuth) {
     return (
-      <div className="min-h-screen bg-[#0A0D0C] flex flex-col items-center justify-center p-6">
-        <div className="editorial-card px-8 py-7 text-center max-w-xs w-full">
+      <div className="min-h-screen bg-[#F6F4EE] flex flex-col items-center justify-center p-6">
+        <div className="atelier-card-strong px-8 py-7 text-center max-w-xs w-full">
           <div className="flex justify-center mb-4">
             <BrandLockup compact />
           </div>
-          <div className="h-1 w-full rounded-full bg-white/10 overflow-hidden">
-            <div className="h-full w-1/2 bg-[#C6F135] animate-pulse rounded-full" />
+          <div className="h-1.5 w-full rounded-full bg-[#EDE8DC] overflow-hidden border border-[#16211A]/20">
+            <div className="h-full w-1/2 bg-[#083A18] animate-pulse rounded-full" />
           </div>
-          <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#9CA8A1] mt-3">
-            Sincronizando sessao
+          <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#516056] mt-3">
+            Carregando bancada
           </p>
         </div>
       </div>
@@ -134,18 +134,18 @@ export default function AppShell({
   }
 
   return (
-    <div className="min-h-screen flex flex-col text-[#F4F6F4]">
-      <header className="no-print sticky top-0 z-40 bg-[#0A0D0C]/85 backdrop-blur-xl border-b border-white/[0.08]">
+    <div className="min-h-screen flex flex-col bg-[#F6F4EE] text-[#16211A]">
+      <header className="no-print sticky top-0 z-40 bg-[#F6F4EE]/95 backdrop-blur-md border-b-[1.5px] border-[#16211A]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="flex items-center justify-between h-16 sm:h-[72px] gap-3">
             <Link href="/dashboard" className="group focus:outline-none">
               <BrandLockup />
             </Link>
 
-            {/* Navegacao Desktop em Pilula */}
+            {/* Navegacao Desktop */}
             <nav
               aria-label="Navegacao principal"
-              className="hidden lg:flex items-center gap-1 p-1 rounded-full bg-white/[0.04] border border-white/[0.08]"
+              className="hidden lg:flex items-center gap-1 p-1 rounded-full bg-[#EDE8DC] border-[1.5px] border-[#16211A]"
             >
               {NAV_ITEMS.map((item) => {
                 const Icon = item.icon;
@@ -154,10 +154,10 @@ export default function AppShell({
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold transition-all duration-150 ${
+                    className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-150 ${
                       active
-                        ? "bg-[#C6F135] text-[#0A0D0C] shadow-sm"
-                        : "text-[#9CA8A1] hover:text-[#F4F6F4] hover:bg-white/[0.06]"
+                        ? "bg-[#083A18] text-[#F6F4EE] shadow-xs"
+                        : "text-[#516056] hover:text-[#16211A] hover:bg-white/60"
                     }`}
                   >
                     <Icon className="w-3.5 h-3.5" />
@@ -170,17 +170,17 @@ export default function AppShell({
             {/* Operador + Troca Rapida */}
             <div className="flex items-center gap-2 sm:gap-3">
               {currentUser ? (
-                <div className="hidden md:flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.08]">
-                  <span className="w-2 h-2 rounded-full bg-[#C6F135] shrink-0" />
+                <div className="hidden md:flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border-[1.5px] border-[#16211A]">
+                  <span className="w-2 h-2 rounded-full bg-[#083A18] shrink-0" />
                   <div className="leading-tight text-right">
-                    <p className="text-xs font-semibold text-[#F4F6F4] truncate max-w-[140px]">
+                    <p className="text-xs font-bold text-[#16211A] truncate max-w-[140px]">
                       {currentUser.name}
                     </p>
-                    <p className="text-[10px] text-[#9CA8A1] truncate max-w-[155px]">
+                    <p className="text-[10px] text-[#516056] truncate max-w-[155px]">
                       {ROLE_LABELS[currentUser.role] ?? currentUser.role}
                     </p>
                   </div>
-                  <ShieldCheck className="w-4 h-4 text-[#C6F135] shrink-0" />
+                  <ShieldCheck className="w-4 h-4 text-[#083A18] shrink-0" />
                 </div>
               ) : null}
 
@@ -188,10 +188,10 @@ export default function AppShell({
                 type="button"
                 onClick={handleSwitchOperator}
                 disabled={switchingOperator}
-                className="btn-volt inline-flex items-center gap-1.5 px-4 min-h-[42px] text-xs cursor-pointer disabled:opacity-60"
+                className="btn-forest inline-flex items-center gap-1.5 px-4 min-h-[42px] text-xs cursor-pointer disabled:opacity-60"
                 title="Trocar Operador via PIN"
               >
-                <KeyRound className="w-3.5 h-3.5" />
+                <KeyRound className="w-3.5 h-3.5 text-[#D9F25C]" />
                 <span className="hidden sm:inline">
                   {switchingOperator ? "Saindo..." : "Trocar PIN"}
                 </span>
@@ -201,7 +201,7 @@ export default function AppShell({
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen((prev) => !prev)}
-                className="lg:hidden btn-glass min-h-[42px] min-w-[42px] flex items-center justify-center cursor-pointer"
+                className="lg:hidden btn-paper min-h-[42px] min-w-[42px] flex items-center justify-center cursor-pointer"
                 aria-label="Abrir menu"
               >
                 {mobileMenuOpen ? (
@@ -214,21 +214,21 @@ export default function AppShell({
           </div>
 
           {/* Barra secundaria de contexto */}
-          <div className="hidden sm:flex items-center justify-between py-2 border-t border-white/[0.06] text-[11px] text-[#9CA8A1]">
+          <div className="hidden sm:flex items-center justify-between py-2 border-t border-[#D7D0C1] text-[11px] text-[#516056]">
             <div className="flex items-center gap-2.5 flex-wrap">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#083A18]/80 text-[#C6F135] border border-[#C6F135]/25 font-mono text-[10px] uppercase tracking-wider">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#C6F135]" />
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#D9F25C] text-[#16211A] border border-[#16211A] font-mono font-semibold text-[10px] uppercase tracking-wider">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#083A18]" />
                 Fase 1 Ativa: Core + Alfaiataria
               </span>
-              <span className="text-white/20">/</span>
-              <span className="text-[#6E7B74] font-mono text-[10px] uppercase tracking-wider">
-                Roadmap: Tarefas Konclui · CAVABEM · CRM · Jarvis IA
+              <span className="text-[#CFC7B5]">/</span>
+              <span className="text-[#516056] font-mono text-[10px] uppercase tracking-wider">
+                Proximos modulos: Tarefas Konclui · CAVABEM · CRM · Jarvis IA
               </span>
             </div>
             {currentUser?.unitName ? (
-              <span className="text-[11px] text-[#9CA8A1]">
+              <span className="text-[11px] text-[#516056]">
                 Unidade:{" "}
-                <strong className="text-[#F4F6F4] font-semibold">
+                <strong className="text-[#16211A] font-semibold">
                   {currentUser.unitName}
                 </strong>
               </span>
@@ -238,21 +238,21 @@ export default function AppShell({
 
         {/* Menu Mobile / Tablet */}
         {mobileMenuOpen ? (
-          <div className="lg:hidden border-t border-white/[0.08] bg-[#121715] px-4 py-4 space-y-3">
+          <div className="lg:hidden border-t-[1.5px] border-[#16211A] bg-[#FFFFFF] px-4 py-4 space-y-3">
             {currentUser ? (
-              <div className="flex items-center justify-between px-4 py-3 rounded-xl bg-white/[0.04] border border-white/[0.08]">
+              <div className="flex items-center justify-between px-4 py-3 rounded-2xl bg-[#EDE8DC] border border-[#16211A]/20">
                 <div>
-                  <p className="text-sm font-semibold text-[#F4F6F4]">
+                  <p className="text-sm font-bold text-[#16211A]">
                     {currentUser.name}
                   </p>
-                  <p className="text-xs text-[#9CA8A1]">
+                  <p className="text-xs text-[#516056]">
                     {ROLE_LABELS[currentUser.role] ?? currentUser.role}
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={handleSwitchOperator}
-                  className="inline-flex items-center gap-1.5 text-xs text-[#C6F135] font-semibold"
+                  className="inline-flex items-center gap-1.5 text-xs text-[#083A18] font-bold"
                 >
                   <LogOut className="w-4 h-4" />
                   Sair
@@ -269,10 +269,10 @@ export default function AppShell({
                     key={item.href}
                     href={item.href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className={`flex items-center gap-2.5 px-4 min-h-[44px] rounded-xl text-sm font-semibold transition-colors ${
+                    className={`flex items-center gap-2.5 px-4 min-h-[44px] rounded-xl text-sm font-semibold border transition-colors ${
                       active
-                        ? "bg-[#C6F135] text-[#0A0D0C]"
-                        : "bg-white/[0.04] text-[#F4F6F4] hover:bg-white/[0.08]"
+                        ? "bg-[#083A18] text-[#F6F4EE] border-[#083A18]"
+                        : "bg-[#F6F4EE] text-[#16211A] border-[#D7D0C1] hover:bg-[#EDE8DC]"
                     }`}
                   >
                     <Icon className="w-4 h-4" />

@@ -125,68 +125,60 @@ export default function DashboardPage() {
   return (
     <AppShell onUserLoaded={(u) => setUser(u)}>
       <div className="space-y-8">
-        {/* Hero Executivo Editorial */}
-        <section className="relative overflow-hidden rounded-3xl border border-white/[0.1] bg-gradient-to-br from-[#083A18]/65 via-[#121715] to-[#0E1311] p-6 sm:p-8 shadow-2xl">
-          <div
-            className="pointer-events-none absolute top-5 right-6 w-20 h-20 dot-accent-grid opacity-45 hidden sm:block"
-            aria-hidden="true"
-          />
-          <div className="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <div className="space-y-2.5 max-w-2xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.06] border border-white/[0.1] text-[10px] font-mono uppercase tracking-[0.18em] text-[#C6F135]">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#C6F135]" />
-                <span>Painel Executivo e Operacional</span>
-              </div>
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.04em] leading-[1.02] text-[#F4F6F4]">
-                {user ? (
-                  <>
-                    Operacao de{" "}
-                    <span className="text-[#C6F135]">{user.name}</span>
-                  </>
-                ) : (
-                  <>
-                    Controle. <span className="text-[#C6F135]">Auditoria.</span>{" "}
-                    Entrega.
-                  </>
-                )}
-              </h1>
-              <p className="text-sm text-[#9CA8A1] leading-relaxed">
-                Acompanhe a cadeia de custodia da alfaiataria em 5 etapas, as pendencias da auditoria 08h00 e as travas de liberacao financeira em tempo real.
-              </p>
-            </div>
+        {/* Cabecalho da Bancada */}
+        <section className="atelier-card-strong p-6 sm:p-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div className="space-y-2.5 max-w-2xl">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#D9F25C] border border-[#16211A] text-[11px] font-mono font-bold uppercase tracking-wider text-[#16211A]">
+              Painel da Loja
+            </span>
+            <h1 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-[-0.03em] leading-[1.05] text-[#16211A]">
+              {user ? (
+                <>
+                  Bom trabalho,{" "}
+                  <span className="text-[#083A18] underline decoration-[#D9F25C] decoration-4 underline-offset-4">
+                    {user.name}
+                  </span>
+                </>
+              ) : (
+                "Gestao da Alfaiataria"
+              )}
+            </h1>
+            <p className="text-sm text-[#516056] leading-relaxed">
+              Acompanhe as pecas em ajuste nas 5 etapas, confira a auditoria das 08h00 e destrave os pagamentos do atelie sem papelada perdida.
+            </p>
+          </div>
 
-            <div className="flex flex-wrap items-center gap-2.5">
-              <button
-                type="button"
-                onClick={loadKpis}
-                className="btn-glass inline-flex items-center gap-2 px-4 min-h-[44px] text-xs font-semibold cursor-pointer"
-              >
-                <RefreshCw
-                  className={`w-3.5 h-3.5 ${loading ? "animate-spin text-[#C6F135]" : ""}`}
-                />
-                <span>Atualizar</span>
-              </button>
-              <Link
-                href="/alfaiataria/romaneio"
-                className="btn-glass inline-flex items-center gap-2 px-4 min-h-[44px] text-xs font-semibold"
-              >
-                <FileSpreadsheet className="w-3.5 h-3.5 text-[#C6F135]" />
-                <span>Gerar Romaneio</span>
-              </Link>
-              <Link
-                href="/alfaiataria/nova"
-                className="btn-volt inline-flex items-center gap-2 px-5 min-h-[44px] text-xs uppercase tracking-[0.08em]"
-              >
-                <Plus className="w-4 h-4" />
-                <span>Nova OS</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </Link>
-            </div>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              onClick={loadKpis}
+              className="btn-paper inline-flex items-center gap-2 px-4 min-h-[44px] text-xs cursor-pointer"
+            >
+              <RefreshCw
+                className={`w-3.5 h-3.5 ${loading ? "animate-spin text-[#083A18]" : ""}`}
+              />
+              <span>Atualizar</span>
+            </button>
+            <Link
+              href="/alfaiataria/romaneio"
+              className="btn-paper inline-flex items-center gap-2 px-4 min-h-[44px] text-xs"
+            >
+              <FileSpreadsheet className="w-3.5 h-3.5 text-[#083A18]" />
+              <span>Gerar Romaneio</span>
+            </Link>
+            <Link
+              href="/alfaiataria/nova"
+              className="btn-forest inline-flex items-center gap-2 px-5 min-h-[44px] text-xs"
+            >
+              <Plus className="w-4 h-4 text-[#D9F25C]" />
+              <span>Nova OS</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </Link>
           </div>
         </section>
 
         {error ? (
-          <div className="p-4 rounded-2xl bg-rose-500/15 border border-rose-400/35 text-sm text-[#FCA5A5]">
+          <div className="p-4 rounded-2xl bg-[#FEE2E2] border-[1.5px] border-[#991B1B] text-sm text-[#991B1B] font-medium">
             {error}
           </div>
         ) : null}
@@ -202,7 +194,7 @@ export default function DashboardPage() {
               tone="neutral"
             />
             <KpiCard
-              title="No Prazo %"
+              title="No Prazo"
               value={
                 loading
                   ? "..."
@@ -213,7 +205,7 @@ export default function DashboardPage() {
               tone={(kpis?.overdueCount ?? 0) > 0 ? "warning" : "success"}
             />
             <KpiCard
-              title="Indice Retrabalho"
+              title="Retrabalho"
               value={
                 loading ? "..." : `${Number(kpis?.reworkRate ?? 0).toFixed(1)}%`
               }
@@ -226,10 +218,10 @@ export default function DashboardPage() {
               value={loading ? "..." : String(awaitingPickup)}
               subtitle="Etapa 4 CQ Aprovado"
               icon={CheckCircle2}
-              tone="volt"
+              tone="forest"
             />
             <KpiCard
-              title="Custo Total Atelie"
+              title="Custo no Atelie"
               value={loading ? "..." : formatCurrencyBRL(kpis?.totalCost ?? 0)}
               subtitle={`Media: ${formatCurrencyBRL(kpis?.avgCost ?? 0)}`}
               icon={Wallet}
@@ -239,22 +231,22 @@ export default function DashboardPage() {
         </section>
 
         {/* Funil por Etapa */}
-        <section className="editorial-card p-5 sm:p-6">
+        <section className="atelier-card p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
             <div>
-              <p className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#9CA8A1]">
-                Fluxo de Producao
-              </p>
-              <h2 className="text-xl font-bold tracking-[-0.02em] text-[#F4F6F4] mt-0.5">
-                Distribuicao por Etapa (Cadeia de Custodia)
+              <h2 className="font-display text-xl font-bold text-[#16211A]">
+                Onde estao as pecas agora
               </h2>
+              <p className="text-xs text-[#516056]">
+                Clique em qualquer etapa para filtrar a fila
+              </p>
             </div>
             <Link
               href="/alfaiataria"
-              className="btn-glass px-4 py-2 text-xs font-semibold inline-flex items-center gap-1.5"
+              className="btn-paper px-4 py-2 text-xs inline-flex items-center gap-1.5"
             >
-              <span>Abrir fila completa</span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-[#C6F135]" />
+              <span>Ver todas as OSs</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
             </Link>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
@@ -271,18 +263,18 @@ export default function DashboardPage() {
               <Link
                 key={stage}
                 href={`/alfaiataria?status=${stage}`}
-                className="group p-4 rounded-2xl border border-white/[0.08] bg-[#161C19] hover:border-[#C6F135]/45 hover:bg-[#1B231F] transition-all"
+                className="group p-4 rounded-2xl border-[1.5px] border-[#CFC7B5] bg-[#FBF9F5] hover:border-[#16211A] hover:bg-[#D9F25C]/25 transition-all"
               >
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-[10px] font-mono text-[#6E7B74]">
+                  <span className="text-[11px] font-mono font-bold text-[#516056]">
                     {String(idx + 1).padStart(2, "0")}
                   </span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-[#6E7B74] group-hover:text-[#C6F135] transition-colors" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#76847B] group-hover:text-[#083A18] transition-colors" />
                 </div>
-                <p className="text-[11px] font-medium text-[#9CA8A1] line-clamp-2 min-h-[32px]">
+                <p className="text-[11px] font-medium text-[#516056] line-clamp-2 min-h-[32px]">
                   {ORDER_STATUS_LABELS[stage]}
                 </p>
-                <p className="text-3xl font-extrabold text-[#F4F6F4] mt-2 font-mono tabular-nums tracking-[-0.03em] group-hover:text-[#C6F135] transition-colors">
+                <p className="font-display text-3xl font-extrabold text-[#16211A] mt-2 tabular-nums">
                   {kpis?.byStage?.[stage] ?? 0}
                 </p>
               </Link>
@@ -294,16 +286,13 @@ export default function DashboardPage() {
         <section className="space-y-4">
           <div className="flex flex-wrap items-end justify-between gap-2">
             <div>
-              <p className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#C6F135]">
-                Foco Operacional
-              </p>
-              <h2 className="text-2xl font-bold tracking-[-0.03em] text-[#F4F6F4] mt-0.5">
-                Gestao por Excecao (Acoes Prioritarias)
+              <h2 className="font-display text-2xl font-bold text-[#16211A]">
+                O que precisa da sua atencao hoje
               </h2>
+              <p className="text-xs text-[#516056]">
+                Gestao por excecao: foco direto em atrasos, retrabalhos e travas pendentes
+              </p>
             </div>
-            <span className="text-xs text-[#9CA8A1]">
-              Intervencao imediata onde ha desvio ou trava
-            </span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -313,8 +302,8 @@ export default function DashboardPage() {
               emptyText="Nenhuma OS fora do prazo no momento."
               items={exceptions?.overdue ?? []}
               hrefAll="/alfaiataria?tab=overdue"
-              dotColor="bg-[#F87171]"
-              badgeClass="bg-rose-500/15 text-[#FCA5A5] border-rose-400/30"
+              dotColor="bg-[#991B1B]"
+              badgeClass="bg-[#FEE2E2] text-[#991B1B] border-[#991B1B]/35"
               icon={Clock}
               renderMeta={(os) => `Prazo: ${formatDateBR(os.expectedReturnAt)}`}
             />
@@ -325,8 +314,8 @@ export default function DashboardPage() {
               emptyText="Nenhum retrabalho em aberto."
               items={exceptions?.rework ?? []}
               hrefAll="/alfaiataria?status=REWORK"
-              dotColor="bg-[#FBBF24]"
-              badgeClass="bg-amber-500/15 text-[#FBBF24] border-amber-400/30"
+              dotColor="bg-[#B45309]"
+              badgeClass="bg-[#FEF3C7] text-[#92400E] border-[#B45309]/35"
               icon={AlertTriangle}
               renderMeta={(os) => `Retrabalhos: ${os.reworkCount}`}
             />
@@ -340,8 +329,8 @@ export default function DashboardPage() {
               emptyText="Todas as OSs estao auditadas."
               items={exceptions?.pendingAudit ?? []}
               hrefAll="/alfaiataria?tab=audit08h"
-              dotColor="bg-[#C6F135]"
-              badgeClass="bg-[#C6F135]/15 text-[#C6F135] border-[#C6F135]/30"
+              dotColor="bg-[#083A18]"
+              badgeClass="bg-[#D9F25C] text-[#16211A] border-[#16211A]"
               icon={ClipboardCheck}
               renderMeta={(os) =>
                 `Vendedor: ${os.seller?.name ?? "Nao informado"}`
@@ -357,8 +346,8 @@ export default function DashboardPage() {
               emptyText="Nenhum pagamento bloqueado pendente."
               items={exceptions?.blockedPayment ?? []}
               hrefAll="/alfaiataria?tab=finance"
-              dotColor="bg-[#60A5FA]"
-              badgeClass="bg-sky-500/15 text-[#7DD3FC] border-sky-400/30"
+              dotColor="bg-[#075985]"
+              badgeClass="bg-[#E0F2FE] text-[#075985] border-[#0284C7]/35"
               icon={Lock}
               renderMeta={(os) =>
                 `Custo: ${formatCurrencyBRL(os.tailorServiceCost)}`
@@ -367,19 +356,19 @@ export default function DashboardPage() {
           </div>
         </section>
 
-        {/* Arquitetura MR. WICK OS (Proximas Fases) */}
-        <section className="rounded-3xl bg-gradient-to-r from-[#083A18]/50 via-[#121715] to-[#121715] border border-white/[0.1] p-6 sm:p-7">
+        {/* Proximas Fases do MR. WICK OS */}
+        <section className="rounded-3xl bg-[#083A18] text-[#F6F4EE] border-[1.5px] border-[#16211A] shadow-[4px_4px_0px_#16211A] p-6 sm:p-7">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
             <div>
-              <div className="flex items-center gap-2 text-[#C6F135] text-[11px] font-mono uppercase tracking-[0.18em]">
+              <div className="flex items-center gap-2 text-[#D9F25C] text-xs font-mono font-bold uppercase tracking-wider">
                 <Layers className="w-4 h-4" />
-                <span>Arquitetura MR. WICK OS</span>
+                <span>Mapa de Evolucao MR. WICK OS</span>
               </div>
-              <h2 className="text-2xl font-bold tracking-[-0.03em] text-[#F4F6F4] mt-1">
-                Plataforma Modular Unificada
+              <h2 className="font-display text-2xl font-bold text-[#F6F4EE] mt-1">
+                Plataforma Modular da Empresa
               </h2>
             </div>
-            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#C6F135]/15 border border-[#C6F135]/35 text-xs font-semibold text-[#C6F135] w-fit">
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#D9F25C] text-[#16211A] border border-[#16211A] text-xs font-bold w-fit">
               <Sparkles className="w-3.5 h-3.5" />
               Fase 1: Core + Alfaiataria Online
             </span>
@@ -389,21 +378,21 @@ export default function DashboardPage() {
             {FUTURE_MODULES.map((mod) => (
               <div
                 key={mod.name}
-                className="rounded-2xl bg-white/[0.04] border border-white/[0.08] p-4 flex flex-col justify-between"
+                className="rounded-2xl bg-white/10 border border-white/20 p-4 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-mono uppercase tracking-wider text-[#C6F135]">
+                    <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#D9F25C]">
                       {mod.phase}
                     </span>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/[0.06] text-[#9CA8A1]">
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/15 text-[#F6F4EE]">
                       {mod.status}
                     </span>
                   </div>
-                  <h3 className="text-base font-bold tracking-[-0.02em] text-[#F4F6F4] mt-2.5">
+                  <h3 className="font-display text-lg font-bold text-[#F6F4EE] mt-2">
                     {mod.name}
                   </h3>
-                  <p className="text-xs text-[#9CA8A1] mt-1.5 leading-relaxed">
+                  <p className="text-xs text-[#D7E4DB] mt-1.5 leading-relaxed">
                     {mod.description}
                   </p>
                 </div>
@@ -427,32 +416,48 @@ function KpiCard({
   value: string;
   subtitle: string;
   icon: React.ComponentType<{ className?: string }>;
-  tone: "neutral" | "success" | "warning" | "danger" | "bronze" | "volt";
+  tone: "neutral" | "success" | "warning" | "danger" | "bronze" | "forest";
 }) {
-  const toneColors: Record<typeof tone, string> = {
-    neutral: "text-[#F4F6F4] bg-white/[0.07] border-white/10",
-    success: "text-[#34D399] bg-emerald-500/15 border-emerald-400/30",
-    warning: "text-[#FBBF24] bg-amber-500/15 border-amber-400/30",
-    danger: "text-[#FCA5A5] bg-rose-500/15 border-rose-400/30",
-    bronze: "text-[#D4B886] bg-[#B89B6A]/15 border-[#B89B6A]/30",
-    volt: "text-[#0A0D0C] bg-[#C6F135] border-[#C6F135]",
+  if (tone === "forest") {
+    return (
+      <div className="rounded-2xl bg-[#083A18] text-[#F6F4EE] border-[1.5px] border-[#16211A] shadow-[3px_3px_0px_#16211A] p-5 flex flex-col justify-between">
+        <div className="flex items-start justify-between gap-2">
+          <span className="text-xs font-semibold text-[#D9F25C]">{title}</span>
+          <div className="p-2 rounded-xl bg-[#D9F25C] text-[#16211A] border border-[#16211A]">
+            <Icon className="w-4 h-4" />
+          </div>
+        </div>
+        <div className="mt-4">
+          <p className="font-display text-3xl font-extrabold tabular-nums">
+            {value}
+          </p>
+          <p className="text-xs text-[#D7E4DB] mt-1">{subtitle}</p>
+        </div>
+      </div>
+    );
+  }
+
+  const toneColors: Record<Exclude<typeof tone, "forest">, string> = {
+    neutral: "text-[#16211A] bg-[#EDE8DC] border-[#CFC7B5]",
+    success: "text-[#083A18] bg-[#D1FAE5] border-[#059669]/30",
+    warning: "text-[#92400E] bg-[#FEF3C7] border-[#B45309]/30",
+    danger: "text-[#991B1B] bg-[#FEE2E2] border-[#991B1B]/30",
+    bronze: "text-[#16211A] bg-[#EDE8DC] border-[#A68A5B]",
   };
 
   return (
-    <div className="editorial-card p-5 flex flex-col justify-between hover:border-white/20 transition-colors">
+    <div className="atelier-card p-5 flex flex-col justify-between">
       <div className="flex items-start justify-between gap-2">
-        <span className="text-[11px] font-mono uppercase tracking-[0.12em] text-[#9CA8A1]">
-          {title}
-        </span>
+        <span className="text-xs font-semibold text-[#516056]">{title}</span>
         <div className={`p-2 rounded-xl border ${toneColors[tone]}`}>
           <Icon className="w-4 h-4" />
         </div>
       </div>
       <div className="mt-4">
-        <p className="text-3xl font-extrabold text-[#F4F6F4] font-mono tabular-nums tracking-[-0.03em]">
+        <p className="font-display text-3xl font-extrabold text-[#16211A] tabular-nums">
           {value}
         </p>
-        <p className="text-xs text-[#6E7B74] mt-1">{subtitle}</p>
+        <p className="text-xs text-[#76847B] mt-1">{subtitle}</p>
       </div>
     </div>
   );
@@ -480,13 +485,13 @@ function ExceptionCard({
   renderMeta: (os: ServiceOrder) => string;
 }) {
   return (
-    <div className="editorial-card p-5 flex flex-col justify-between">
+    <div className="atelier-card p-5 flex flex-col justify-between">
       <div>
         <div className="flex items-center justify-between gap-2 mb-4">
           <div className="flex items-center gap-2.5">
-            <span className={`w-2 h-2 rounded-full ${dotColor}`} />
-            <Icon className="w-4 h-4 text-[#9CA8A1]" />
-            <h3 className="text-sm font-bold tracking-[-0.01em] text-[#F4F6F4]">
+            <span className={`w-2.5 h-2.5 rounded-full ${dotColor}`} />
+            <Icon className="w-4 h-4 text-[#16211A]" />
+            <h3 className="font-display text-base font-bold text-[#16211A]">
               {title}
             </h3>
           </div>
@@ -498,9 +503,9 @@ function ExceptionCard({
         </div>
 
         {items.length === 0 ? (
-          <p className="text-xs text-[#6E7B74] py-4">{emptyText}</p>
+          <p className="text-xs text-[#76847B] py-4">{emptyText}</p>
         ) : (
-          <ul className="divide-y divide-white/[0.06]">
+          <ul className="divide-y divide-[#EDE8DC]">
             {items.slice(0, 5).map((os) => (
               <li
                 key={os.id}
@@ -509,18 +514,20 @@ function ExceptionCard({
                 <div className="min-w-0">
                   <Link
                     href={`/alfaiataria/${os.code}`}
-                    className="text-xs font-semibold text-[#F4F6F4] hover:text-[#C6F135] flex items-center gap-2 transition-colors"
+                    className="text-xs font-semibold text-[#16211A] hover:text-[#083A18] flex items-center gap-2 transition-colors"
                   >
-                    <span className="font-mono text-[#C6F135]">{os.code}</span>
+                    <span className="font-mono font-bold text-[#083A18]">
+                      {os.code}
+                    </span>
                     <span className="truncate">{os.customerName}</span>
                   </Link>
-                  <p className="text-[11px] text-[#6E7B74] mt-0.5">
+                  <p className="text-[11px] text-[#76847B] mt-0.5">
                     {renderMeta(os)}
                   </p>
                 </div>
                 <Link
                   href={`/alfaiataria/${os.code}`}
-                  className="text-[11px] font-semibold text-[#9CA8A1] hover:text-[#C6F135] shrink-0 inline-flex items-center gap-0.5"
+                  className="text-[11px] font-semibold text-[#083A18] hover:underline shrink-0 inline-flex items-center gap-0.5"
                 >
                   Abrir
                   <ArrowUpRight className="w-3 h-3" />
@@ -531,10 +538,10 @@ function ExceptionCard({
         )}
       </div>
 
-      <div className="pt-3 mt-3 border-t border-white/[0.06] flex justify-end">
+      <div className="pt-3 mt-3 border-t border-[#EDE8DC] flex justify-end">
         <Link
           href={hrefAll}
-          className="text-xs font-semibold text-[#C6F135] hover:underline inline-flex items-center gap-1"
+          className="text-xs font-bold text-[#083A18] hover:underline inline-flex items-center gap-1"
         >
           <span>Ver na fila</span>
           <ArrowUpRight className="w-3.5 h-3.5" />

@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Sistema Operacional MR. WICK: Alfaiataria, Ajustes, Auditoria e Gestao Executiva.",
     start_url: "/dashboard",
     display: "standalone",
-    background_color: "#0A0D0C",
-    theme_color: "#0A0D0C",
+    background_color: "#F6F4EE",
+    theme_color: "#083A18",
     orientation: "any",
     icons: [
       {
